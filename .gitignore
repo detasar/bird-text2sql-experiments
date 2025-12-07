@@ -1,0 +1,158 @@
+# =============================================================================
+# Python
+# =============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# =============================================================================
+# Virtual Environments
+# =============================================================================
+.venv/
+venv/
+ENV/
+env/
+.conda/
+
+# =============================================================================
+# IDE and Editors
+# =============================================================================
+.idea/
+.vscode/
+*.swp
+*.swo
+*.swn
+*~
+.project
+.pydevproject
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# =============================================================================
+# Environment and Secrets
+# =============================================================================
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+secrets.yaml
+secrets.json
+
+# =============================================================================
+# Data Files (Large)
+# =============================================================================
+# BIRD benchmark databases (download separately)
+data/bird/dev_databases/
+data/bird/dev/dev_databases/
+data/bird/train_databases/
+data/bird/train/train_databases/
+data/bird/__MACOSX/
+
+# Raw JSON files (large)
+data/bird/*.json
+data/bird/dev/*.json
+data/bird/train/*.json
+
+# SQLite databases
+*.sqlite
+*.db
+
+# =============================================================================
+# Model Artifacts (Regeneratable)
+# =============================================================================
+data/conformal/embeddings/
+data/conformal/model/
+data/conformal/calibrator/
+*.joblib
+*.pkl
+*.npy
+*.npz
+
+# Vector stores
+*.faiss
+data/*/vector_stores/
+
+# CatBoost artifacts
+catboost_info/
+
+# =============================================================================
+# Results and Outputs
+# =============================================================================
+results/
+*.log
+logs/
+
+# Training data outputs (regeneratable)
+atomic_operation_experiment/data/training_data/run_*/
+
+# =============================================================================
+# Jupyter Notebooks
+# =============================================================================
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+notebooks/
+
+# =============================================================================
+# OS Generated
+# =============================================================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# =============================================================================
+# Testing and Coverage
+# =============================================================================
+.coverage
+.pytest_cache/
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+*.py,cover
+
+# =============================================================================
+# Type Checking
+# =============================================================================
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pytype/
+
+# =============================================================================
+# Build Artifacts
+# =============================================================================
+*.manifest
+*.spec
+
+# =============================================================================
+# Cache Directories
+# =============================================================================
+.cache/
+*.cache
+.ruff_cache/

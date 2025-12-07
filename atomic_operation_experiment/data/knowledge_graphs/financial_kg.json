@@ -1,0 +1,2434 @@
+{
+  "db_id": "financial",
+  "nodes": {
+    "table:account": {
+      "node_id": "table:account",
+      "node_type": "table",
+      "properties": {
+        "name": "account",
+        "columns": [
+          "account_id",
+          "district_id",
+          "frequency",
+          "date"
+        ],
+        "primary_keys": [
+          "account_id"
+        ],
+        "column_count": 4
+      }
+    },
+    "column:account.account_id": {
+      "node_id": "column:account.account_id",
+      "node_type": "column",
+      "properties": {
+        "table": "account",
+        "column": "account_id",
+        "data_type": "INTEGER",
+        "is_primary_key": true,
+        "nullable": false
+      }
+    },
+    "column:account.district_id": {
+      "node_id": "column:account.district_id",
+      "node_type": "column",
+      "properties": {
+        "table": "account",
+        "column": "district_id",
+        "data_type": "INTEGER",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "column:account.frequency": {
+      "node_id": "column:account.frequency",
+      "node_type": "column",
+      "properties": {
+        "table": "account",
+        "column": "frequency",
+        "data_type": "TEXT",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "column:account.date": {
+      "node_id": "column:account.date",
+      "node_type": "column",
+      "properties": {
+        "table": "account",
+        "column": "date",
+        "data_type": "DATE",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "table:card": {
+      "node_id": "table:card",
+      "node_type": "table",
+      "properties": {
+        "name": "card",
+        "columns": [
+          "card_id",
+          "disp_id",
+          "type",
+          "issued"
+        ],
+        "primary_keys": [
+          "card_id"
+        ],
+        "column_count": 4
+      }
+    },
+    "column:card.card_id": {
+      "node_id": "column:card.card_id",
+      "node_type": "column",
+      "properties": {
+        "table": "card",
+        "column": "card_id",
+        "data_type": "INTEGER",
+        "is_primary_key": true,
+        "nullable": false
+      }
+    },
+    "column:card.disp_id": {
+      "node_id": "column:card.disp_id",
+      "node_type": "column",
+      "properties": {
+        "table": "card",
+        "column": "disp_id",
+        "data_type": "INTEGER",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "column:card.type": {
+      "node_id": "column:card.type",
+      "node_type": "column",
+      "properties": {
+        "table": "card",
+        "column": "type",
+        "data_type": "TEXT",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "column:card.issued": {
+      "node_id": "column:card.issued",
+      "node_type": "column",
+      "properties": {
+        "table": "card",
+        "column": "issued",
+        "data_type": "DATE",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "table:client": {
+      "node_id": "table:client",
+      "node_type": "table",
+      "properties": {
+        "name": "client",
+        "columns": [
+          "client_id",
+          "gender",
+          "birth_date",
+          "district_id"
+        ],
+        "primary_keys": [
+          "client_id"
+        ],
+        "column_count": 4
+      }
+    },
+    "column:client.client_id": {
+      "node_id": "column:client.client_id",
+      "node_type": "column",
+      "properties": {
+        "table": "client",
+        "column": "client_id",
+        "data_type": "INTEGER",
+        "is_primary_key": true,
+        "nullable": false
+      }
+    },
+    "column:client.gender": {
+      "node_id": "column:client.gender",
+      "node_type": "column",
+      "properties": {
+        "table": "client",
+        "column": "gender",
+        "data_type": "TEXT",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "column:client.birth_date": {
+      "node_id": "column:client.birth_date",
+      "node_type": "column",
+      "properties": {
+        "table": "client",
+        "column": "birth_date",
+        "data_type": "DATE",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "column:client.district_id": {
+      "node_id": "column:client.district_id",
+      "node_type": "column",
+      "properties": {
+        "table": "client",
+        "column": "district_id",
+        "data_type": "INTEGER",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "table:disp": {
+      "node_id": "table:disp",
+      "node_type": "table",
+      "properties": {
+        "name": "disp",
+        "columns": [
+          "disp_id",
+          "client_id",
+          "account_id",
+          "type"
+        ],
+        "primary_keys": [
+          "disp_id"
+        ],
+        "column_count": 4
+      }
+    },
+    "column:disp.disp_id": {
+      "node_id": "column:disp.disp_id",
+      "node_type": "column",
+      "properties": {
+        "table": "disp",
+        "column": "disp_id",
+        "data_type": "INTEGER",
+        "is_primary_key": true,
+        "nullable": false
+      }
+    },
+    "column:disp.client_id": {
+      "node_id": "column:disp.client_id",
+      "node_type": "column",
+      "properties": {
+        "table": "disp",
+        "column": "client_id",
+        "data_type": "INTEGER",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "column:disp.account_id": {
+      "node_id": "column:disp.account_id",
+      "node_type": "column",
+      "properties": {
+        "table": "disp",
+        "column": "account_id",
+        "data_type": "INTEGER",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "column:disp.type": {
+      "node_id": "column:disp.type",
+      "node_type": "column",
+      "properties": {
+        "table": "disp",
+        "column": "type",
+        "data_type": "TEXT",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "table:district": {
+      "node_id": "table:district",
+      "node_type": "table",
+      "properties": {
+        "name": "district",
+        "columns": [
+          "district_id",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6",
+          "A7",
+          "A8",
+          "A9",
+          "A10",
+          "A11",
+          "A12",
+          "A13",
+          "A14",
+          "A15",
+          "A16"
+        ],
+        "primary_keys": [
+          "district_id"
+        ],
+        "column_count": 16
+      }
+    },
+    "column:district.district_id": {
+      "node_id": "column:district.district_id",
+      "node_type": "column",
+      "properties": {
+        "table": "district",
+        "column": "district_id",
+        "data_type": "INTEGER",
+        "is_primary_key": true,
+        "nullable": false
+      }
+    },
+    "column:district.A2": {
+      "node_id": "column:district.A2",
+      "node_type": "column",
+      "properties": {
+        "table": "district",
+        "column": "A2",
+        "data_type": "TEXT",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "column:district.A3": {
+      "node_id": "column:district.A3",
+      "node_type": "column",
+      "properties": {
+        "table": "district",
+        "column": "A3",
+        "data_type": "TEXT",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "column:district.A4": {
+      "node_id": "column:district.A4",
+      "node_type": "column",
+      "properties": {
+        "table": "district",
+        "column": "A4",
+        "data_type": "TEXT",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "column:district.A5": {
+      "node_id": "column:district.A5",
+      "node_type": "column",
+      "properties": {
+        "table": "district",
+        "column": "A5",
+        "data_type": "TEXT",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "column:district.A6": {
+      "node_id": "column:district.A6",
+      "node_type": "column",
+      "properties": {
+        "table": "district",
+        "column": "A6",
+        "data_type": "TEXT",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "column:district.A7": {
+      "node_id": "column:district.A7",
+      "node_type": "column",
+      "properties": {
+        "table": "district",
+        "column": "A7",
+        "data_type": "TEXT",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "column:district.A8": {
+      "node_id": "column:district.A8",
+      "node_type": "column",
+      "properties": {
+        "table": "district",
+        "column": "A8",
+        "data_type": "INTEGER",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "column:district.A9": {
+      "node_id": "column:district.A9",
+      "node_type": "column",
+      "properties": {
+        "table": "district",
+        "column": "A9",
+        "data_type": "INTEGER",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "column:district.A10": {
+      "node_id": "column:district.A10",
+      "node_type": "column",
+      "properties": {
+        "table": "district",
+        "column": "A10",
+        "data_type": "REAL",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "column:district.A11": {
+      "node_id": "column:district.A11",
+      "node_type": "column",
+      "properties": {
+        "table": "district",
+        "column": "A11",
+        "data_type": "INTEGER",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "column:district.A12": {
+      "node_id": "column:district.A12",
+      "node_type": "column",
+      "properties": {
+        "table": "district",
+        "column": "A12",
+        "data_type": "REAL",
+        "is_primary_key": false,
+        "nullable": true
+      }
+    },
+    "column:district.A13": {
+      "node_id": "column:district.A13",
+      "node_type": "column",
+      "properties": {
+        "table": "district",
+        "column": "A13",
+        "data_type": "REAL",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "column:district.A14": {
+      "node_id": "column:district.A14",
+      "node_type": "column",
+      "properties": {
+        "table": "district",
+        "column": "A14",
+        "data_type": "INTEGER",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "column:district.A15": {
+      "node_id": "column:district.A15",
+      "node_type": "column",
+      "properties": {
+        "table": "district",
+        "column": "A15",
+        "data_type": "INTEGER",
+        "is_primary_key": false,
+        "nullable": true
+      }
+    },
+    "column:district.A16": {
+      "node_id": "column:district.A16",
+      "node_type": "column",
+      "properties": {
+        "table": "district",
+        "column": "A16",
+        "data_type": "INTEGER",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "table:loan": {
+      "node_id": "table:loan",
+      "node_type": "table",
+      "properties": {
+        "name": "loan",
+        "columns": [
+          "loan_id",
+          "account_id",
+          "date",
+          "amount",
+          "duration",
+          "payments",
+          "status"
+        ],
+        "primary_keys": [
+          "loan_id"
+        ],
+        "column_count": 7
+      }
+    },
+    "column:loan.loan_id": {
+      "node_id": "column:loan.loan_id",
+      "node_type": "column",
+      "properties": {
+        "table": "loan",
+        "column": "loan_id",
+        "data_type": "INTEGER",
+        "is_primary_key": true,
+        "nullable": false
+      }
+    },
+    "column:loan.account_id": {
+      "node_id": "column:loan.account_id",
+      "node_type": "column",
+      "properties": {
+        "table": "loan",
+        "column": "account_id",
+        "data_type": "INTEGER",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "column:loan.date": {
+      "node_id": "column:loan.date",
+      "node_type": "column",
+      "properties": {
+        "table": "loan",
+        "column": "date",
+        "data_type": "DATE",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "column:loan.amount": {
+      "node_id": "column:loan.amount",
+      "node_type": "column",
+      "properties": {
+        "table": "loan",
+        "column": "amount",
+        "data_type": "INTEGER",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "column:loan.duration": {
+      "node_id": "column:loan.duration",
+      "node_type": "column",
+      "properties": {
+        "table": "loan",
+        "column": "duration",
+        "data_type": "INTEGER",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "column:loan.payments": {
+      "node_id": "column:loan.payments",
+      "node_type": "column",
+      "properties": {
+        "table": "loan",
+        "column": "payments",
+        "data_type": "REAL",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "column:loan.status": {
+      "node_id": "column:loan.status",
+      "node_type": "column",
+      "properties": {
+        "table": "loan",
+        "column": "status",
+        "data_type": "TEXT",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "table:order": {
+      "node_id": "table:order",
+      "node_type": "table",
+      "properties": {
+        "name": "order",
+        "columns": [
+          "order_id",
+          "account_id",
+          "bank_to",
+          "account_to",
+          "amount",
+          "k_symbol"
+        ],
+        "primary_keys": [
+          "order_id"
+        ],
+        "column_count": 6
+      }
+    },
+    "column:order.order_id": {
+      "node_id": "column:order.order_id",
+      "node_type": "column",
+      "properties": {
+        "table": "order",
+        "column": "order_id",
+        "data_type": "INTEGER",
+        "is_primary_key": true,
+        "nullable": false
+      }
+    },
+    "column:order.account_id": {
+      "node_id": "column:order.account_id",
+      "node_type": "column",
+      "properties": {
+        "table": "order",
+        "column": "account_id",
+        "data_type": "INTEGER",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "column:order.bank_to": {
+      "node_id": "column:order.bank_to",
+      "node_type": "column",
+      "properties": {
+        "table": "order",
+        "column": "bank_to",
+        "data_type": "TEXT",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "column:order.account_to": {
+      "node_id": "column:order.account_to",
+      "node_type": "column",
+      "properties": {
+        "table": "order",
+        "column": "account_to",
+        "data_type": "INTEGER",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "column:order.amount": {
+      "node_id": "column:order.amount",
+      "node_type": "column",
+      "properties": {
+        "table": "order",
+        "column": "amount",
+        "data_type": "REAL",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "column:order.k_symbol": {
+      "node_id": "column:order.k_symbol",
+      "node_type": "column",
+      "properties": {
+        "table": "order",
+        "column": "k_symbol",
+        "data_type": "TEXT",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "table:trans": {
+      "node_id": "table:trans",
+      "node_type": "table",
+      "properties": {
+        "name": "trans",
+        "columns": [
+          "trans_id",
+          "account_id",
+          "date",
+          "type",
+          "operation",
+          "amount",
+          "balance",
+          "k_symbol",
+          "bank",
+          "account"
+        ],
+        "primary_keys": [
+          "trans_id"
+        ],
+        "column_count": 10
+      }
+    },
+    "column:trans.trans_id": {
+      "node_id": "column:trans.trans_id",
+      "node_type": "column",
+      "properties": {
+        "table": "trans",
+        "column": "trans_id",
+        "data_type": "INTEGER",
+        "is_primary_key": true,
+        "nullable": false
+      }
+    },
+    "column:trans.account_id": {
+      "node_id": "column:trans.account_id",
+      "node_type": "column",
+      "properties": {
+        "table": "trans",
+        "column": "account_id",
+        "data_type": "INTEGER",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "column:trans.date": {
+      "node_id": "column:trans.date",
+      "node_type": "column",
+      "properties": {
+        "table": "trans",
+        "column": "date",
+        "data_type": "DATE",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "column:trans.type": {
+      "node_id": "column:trans.type",
+      "node_type": "column",
+      "properties": {
+        "table": "trans",
+        "column": "type",
+        "data_type": "TEXT",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "column:trans.operation": {
+      "node_id": "column:trans.operation",
+      "node_type": "column",
+      "properties": {
+        "table": "trans",
+        "column": "operation",
+        "data_type": "TEXT",
+        "is_primary_key": false,
+        "nullable": true
+      }
+    },
+    "column:trans.amount": {
+      "node_id": "column:trans.amount",
+      "node_type": "column",
+      "properties": {
+        "table": "trans",
+        "column": "amount",
+        "data_type": "INTEGER",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "column:trans.balance": {
+      "node_id": "column:trans.balance",
+      "node_type": "column",
+      "properties": {
+        "table": "trans",
+        "column": "balance",
+        "data_type": "INTEGER",
+        "is_primary_key": false,
+        "nullable": false
+      }
+    },
+    "column:trans.k_symbol": {
+      "node_id": "column:trans.k_symbol",
+      "node_type": "column",
+      "properties": {
+        "table": "trans",
+        "column": "k_symbol",
+        "data_type": "TEXT",
+        "is_primary_key": false,
+        "nullable": true
+      }
+    },
+    "column:trans.bank": {
+      "node_id": "column:trans.bank",
+      "node_type": "column",
+      "properties": {
+        "table": "trans",
+        "column": "bank",
+        "data_type": "TEXT",
+        "is_primary_key": false,
+        "nullable": true
+      }
+    },
+    "column:trans.account": {
+      "node_id": "column:trans.account",
+      "node_type": "column",
+      "properties": {
+        "table": "trans",
+        "column": "account",
+        "data_type": "INTEGER",
+        "is_primary_key": false,
+        "nullable": true
+      }
+    }
+  },
+  "edges": [
+    {
+      "source": "table:account",
+      "target": "column:account.account_id",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "account_id"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:account",
+      "target": "column:account.district_id",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "district_id"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:account",
+      "target": "column:account.frequency",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "frequency"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:account",
+      "target": "column:account.date",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "date"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:card",
+      "target": "column:card.card_id",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "card_id"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:card",
+      "target": "column:card.disp_id",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "disp_id"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:card",
+      "target": "column:card.type",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "type"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:card",
+      "target": "column:card.issued",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "issued"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:client",
+      "target": "column:client.client_id",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "client_id"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:client",
+      "target": "column:client.gender",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "gender"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:client",
+      "target": "column:client.birth_date",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "birth_date"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:client",
+      "target": "column:client.district_id",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "district_id"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:disp",
+      "target": "column:disp.disp_id",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "disp_id"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:disp",
+      "target": "column:disp.client_id",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "client_id"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:disp",
+      "target": "column:disp.account_id",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "account_id"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:disp",
+      "target": "column:disp.type",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "type"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:district",
+      "target": "column:district.district_id",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "district_id"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:district",
+      "target": "column:district.A2",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "A2"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:district",
+      "target": "column:district.A3",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "A3"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:district",
+      "target": "column:district.A4",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "A4"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:district",
+      "target": "column:district.A5",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "A5"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:district",
+      "target": "column:district.A6",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "A6"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:district",
+      "target": "column:district.A7",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "A7"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:district",
+      "target": "column:district.A8",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "A8"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:district",
+      "target": "column:district.A9",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "A9"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:district",
+      "target": "column:district.A10",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "A10"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:district",
+      "target": "column:district.A11",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "A11"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:district",
+      "target": "column:district.A12",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "A12"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:district",
+      "target": "column:district.A13",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "A13"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:district",
+      "target": "column:district.A14",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "A14"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:district",
+      "target": "column:district.A15",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "A15"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:district",
+      "target": "column:district.A16",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "A16"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:loan",
+      "target": "column:loan.loan_id",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "loan_id"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:loan",
+      "target": "column:loan.account_id",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "account_id"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:loan",
+      "target": "column:loan.date",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "date"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:loan",
+      "target": "column:loan.amount",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "amount"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:loan",
+      "target": "column:loan.duration",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "duration"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:loan",
+      "target": "column:loan.payments",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "payments"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:loan",
+      "target": "column:loan.status",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "status"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:order",
+      "target": "column:order.order_id",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "order_id"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:order",
+      "target": "column:order.account_id",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "account_id"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:order",
+      "target": "column:order.bank_to",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "bank_to"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:order",
+      "target": "column:order.account_to",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "account_to"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:order",
+      "target": "column:order.amount",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "amount"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:order",
+      "target": "column:order.k_symbol",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "k_symbol"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:trans",
+      "target": "column:trans.trans_id",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "trans_id"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:trans",
+      "target": "column:trans.account_id",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "account_id"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:trans",
+      "target": "column:trans.date",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "date"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:trans",
+      "target": "column:trans.type",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "type"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:trans",
+      "target": "column:trans.operation",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "operation"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:trans",
+      "target": "column:trans.amount",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "amount"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:trans",
+      "target": "column:trans.balance",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "balance"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:trans",
+      "target": "column:trans.k_symbol",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "k_symbol"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:trans",
+      "target": "column:trans.bank",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "bank"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:trans",
+      "target": "column:trans.account",
+      "edge_type": "has_column",
+      "properties": {
+        "column_name": "account"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:account",
+      "target": "table:district",
+      "edge_type": "foreign_key",
+      "properties": {
+        "from_column": "district_id",
+        "to_column": "district_id",
+        "join_condition": "account.district_id = district.district_id"
+      },
+      "weight": 0.8
+    },
+    {
+      "source": "column:account.district_id",
+      "target": "column:district.district_id",
+      "edge_type": "references",
+      "properties": {
+        "relationship": "foreign_key"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:card",
+      "target": "table:disp",
+      "edge_type": "foreign_key",
+      "properties": {
+        "from_column": "disp_id",
+        "to_column": "disp_id",
+        "join_condition": "card.disp_id = disp.disp_id"
+      },
+      "weight": 0.8
+    },
+    {
+      "source": "column:card.disp_id",
+      "target": "column:disp.disp_id",
+      "edge_type": "references",
+      "properties": {
+        "relationship": "foreign_key"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:client",
+      "target": "table:district",
+      "edge_type": "foreign_key",
+      "properties": {
+        "from_column": "district_id",
+        "to_column": "district_id",
+        "join_condition": "client.district_id = district.district_id"
+      },
+      "weight": 0.8
+    },
+    {
+      "source": "column:client.district_id",
+      "target": "column:district.district_id",
+      "edge_type": "references",
+      "properties": {
+        "relationship": "foreign_key"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:disp",
+      "target": "table:client",
+      "edge_type": "foreign_key",
+      "properties": {
+        "from_column": "client_id",
+        "to_column": "client_id",
+        "join_condition": "disp.client_id = client.client_id"
+      },
+      "weight": 0.8
+    },
+    {
+      "source": "column:disp.client_id",
+      "target": "column:client.client_id",
+      "edge_type": "references",
+      "properties": {
+        "relationship": "foreign_key"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:disp",
+      "target": "table:account",
+      "edge_type": "foreign_key",
+      "properties": {
+        "from_column": "account_id",
+        "to_column": "account_id",
+        "join_condition": "disp.account_id = account.account_id"
+      },
+      "weight": 0.8
+    },
+    {
+      "source": "column:disp.account_id",
+      "target": "column:account.account_id",
+      "edge_type": "references",
+      "properties": {
+        "relationship": "foreign_key"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:loan",
+      "target": "table:account",
+      "edge_type": "foreign_key",
+      "properties": {
+        "from_column": "account_id",
+        "to_column": "account_id",
+        "join_condition": "loan.account_id = account.account_id"
+      },
+      "weight": 0.8
+    },
+    {
+      "source": "column:loan.account_id",
+      "target": "column:account.account_id",
+      "edge_type": "references",
+      "properties": {
+        "relationship": "foreign_key"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:order",
+      "target": "table:account",
+      "edge_type": "foreign_key",
+      "properties": {
+        "from_column": "account_id",
+        "to_column": "account_id",
+        "join_condition": "order.account_id = account.account_id"
+      },
+      "weight": 0.8
+    },
+    {
+      "source": "column:order.account_id",
+      "target": "column:account.account_id",
+      "edge_type": "references",
+      "properties": {
+        "relationship": "foreign_key"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:trans",
+      "target": "table:account",
+      "edge_type": "foreign_key",
+      "properties": {
+        "from_column": "account_id",
+        "to_column": "account_id",
+        "join_condition": "trans.account_id = account.account_id"
+      },
+      "weight": 0.8
+    },
+    {
+      "source": "column:trans.account_id",
+      "target": "column:account.account_id",
+      "edge_type": "references",
+      "properties": {
+        "relationship": "foreign_key"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:disp",
+      "target": "table:loan",
+      "edge_type": "semantic_link",
+      "properties": {
+        "shared_column": "account_id",
+        "potential_join": "disp.account_id = loan.account_id"
+      },
+      "weight": 0.5
+    },
+    {
+      "source": "table:disp",
+      "target": "table:order",
+      "edge_type": "semantic_link",
+      "properties": {
+        "shared_column": "account_id",
+        "potential_join": "disp.account_id = order.account_id"
+      },
+      "weight": 0.5
+    },
+    {
+      "source": "table:disp",
+      "target": "table:trans",
+      "edge_type": "semantic_link",
+      "properties": {
+        "shared_column": "account_id",
+        "potential_join": "disp.account_id = trans.account_id"
+      },
+      "weight": 0.5
+    },
+    {
+      "source": "table:loan",
+      "target": "table:order",
+      "edge_type": "semantic_link",
+      "properties": {
+        "shared_column": "account_id",
+        "potential_join": "loan.account_id = order.account_id"
+      },
+      "weight": 0.5
+    },
+    {
+      "source": "table:loan",
+      "target": "table:trans",
+      "edge_type": "semantic_link",
+      "properties": {
+        "shared_column": "account_id",
+        "potential_join": "loan.account_id = trans.account_id"
+      },
+      "weight": 0.5
+    },
+    {
+      "source": "table:order",
+      "target": "table:trans",
+      "edge_type": "semantic_link",
+      "properties": {
+        "shared_column": "account_id",
+        "potential_join": "order.account_id = trans.account_id"
+      },
+      "weight": 0.5
+    },
+    {
+      "source": "table:account",
+      "target": "table:client",
+      "edge_type": "semantic_link",
+      "properties": {
+        "shared_column": "district_id",
+        "potential_join": "account.district_id = client.district_id"
+      },
+      "weight": 0.5
+    },
+    {
+      "source": "table:account",
+      "target": "table:loan",
+      "edge_type": "semantic_link",
+      "properties": {
+        "shared_column": "date",
+        "potential_join": "account.date = loan.date"
+      },
+      "weight": 0.5
+    },
+    {
+      "source": "table:account",
+      "target": "table:trans",
+      "edge_type": "semantic_link",
+      "properties": {
+        "shared_column": "date",
+        "potential_join": "account.date = trans.date"
+      },
+      "weight": 0.5
+    },
+    {
+      "source": "table:loan",
+      "target": "table:trans",
+      "edge_type": "semantic_link",
+      "properties": {
+        "shared_column": "date",
+        "potential_join": "loan.date = trans.date"
+      },
+      "weight": 0.5
+    },
+    {
+      "source": "table:card",
+      "target": "table:disp",
+      "edge_type": "semantic_link",
+      "properties": {
+        "shared_column": "type",
+        "potential_join": "card.type = disp.type"
+      },
+      "weight": 0.5
+    },
+    {
+      "source": "table:card",
+      "target": "table:trans",
+      "edge_type": "semantic_link",
+      "properties": {
+        "shared_column": "type",
+        "potential_join": "card.type = trans.type"
+      },
+      "weight": 0.5
+    },
+    {
+      "source": "table:disp",
+      "target": "table:trans",
+      "edge_type": "semantic_link",
+      "properties": {
+        "shared_column": "type",
+        "potential_join": "disp.type = trans.type"
+      },
+      "weight": 0.5
+    },
+    {
+      "source": "table:loan",
+      "target": "table:order",
+      "edge_type": "semantic_link",
+      "properties": {
+        "shared_column": "amount",
+        "potential_join": "loan.amount = order.amount"
+      },
+      "weight": 0.5
+    },
+    {
+      "source": "table:loan",
+      "target": "table:trans",
+      "edge_type": "semantic_link",
+      "properties": {
+        "shared_column": "amount",
+        "potential_join": "loan.amount = trans.amount"
+      },
+      "weight": 0.5
+    },
+    {
+      "source": "table:order",
+      "target": "table:trans",
+      "edge_type": "semantic_link",
+      "properties": {
+        "shared_column": "amount",
+        "potential_join": "order.amount = trans.amount"
+      },
+      "weight": 0.5
+    },
+    {
+      "source": "table:order",
+      "target": "table:trans",
+      "edge_type": "semantic_link",
+      "properties": {
+        "shared_column": "k_symbol",
+        "potential_join": "order.k_symbol = trans.k_symbol"
+      },
+      "weight": 0.5
+    },
+    {
+      "source": "table:client",
+      "target": "table:disp",
+      "edge_type": "required_path",
+      "properties": {
+        "description": "Client connects to Account via Disposition",
+        "join_condition": "client.client_id = disp.client_id"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:disp",
+      "target": "table:account",
+      "edge_type": "required_path",
+      "properties": {
+        "description": "Disposition connects to Account",
+        "join_condition": "disp.account_id = account.account_id"
+      },
+      "weight": 1.0
+    },
+    {
+      "source": "table:client",
+      "target": "table:card",
+      "edge_type": "indirect_path",
+      "properties": {
+        "description": "Client to Card requires going through disp",
+        "path": [
+          "client",
+          "disp",
+          "card"
+        ],
+        "joins": [
+          "client.client_id = disp.client_id",
+          "disp.disp_id = card.disp_id"
+        ]
+      },
+      "weight": 0.9
+    },
+    {
+      "source": "table:account",
+      "target": "table:loan",
+      "edge_type": "direct_relationship",
+      "properties": {
+        "description": "Account has loans",
+        "join_condition": "account.account_id = loan.account_id"
+      },
+      "weight": 0.9
+    },
+    {
+      "source": "table:account",
+      "target": "table:trans",
+      "edge_type": "direct_relationship",
+      "properties": {
+        "description": "Account has transactions",
+        "join_condition": "account.account_id = trans.account_id"
+      },
+      "weight": 0.9
+    }
+  ],
+  "query_paths": {
+    "account->card": {
+      "source_table": "account",
+      "target_table": "card",
+      "path": [
+        "account",
+        "disp",
+        "card"
+      ],
+      "joins": [
+        "disp.account_id = account.account_id",
+        "card.disp_id = disp.disp_id"
+      ],
+      "description": "Path from account to card",
+      "frequency": 0
+    },
+    "account->client": {
+      "source_table": "account",
+      "target_table": "client",
+      "path": [
+        "account",
+        "client"
+      ],
+      "joins": [
+        "account.district_id = client.district_id"
+      ],
+      "description": "Path from account to client",
+      "frequency": 0
+    },
+    "account->disp": {
+      "source_table": "account",
+      "target_table": "disp",
+      "path": [
+        "account",
+        "disp"
+      ],
+      "joins": [
+        "disp.account_id = account.account_id"
+      ],
+      "description": "Path from account to disp",
+      "frequency": 0
+    },
+    "account->district": {
+      "source_table": "account",
+      "target_table": "district",
+      "path": [
+        "account",
+        "district"
+      ],
+      "joins": [
+        "account.district_id = district.district_id"
+      ],
+      "description": "Path from account to district",
+      "frequency": 0
+    },
+    "account->loan": {
+      "source_table": "account",
+      "target_table": "loan",
+      "path": [
+        "account",
+        "loan"
+      ],
+      "joins": [
+        "loan.account_id = account.account_id"
+      ],
+      "description": "Path from account to loan",
+      "frequency": 0
+    },
+    "account->order": {
+      "source_table": "account",
+      "target_table": "order",
+      "path": [
+        "account",
+        "order"
+      ],
+      "joins": [
+        "order.account_id = account.account_id"
+      ],
+      "description": "Path from account to order",
+      "frequency": 0
+    },
+    "account->trans": {
+      "source_table": "account",
+      "target_table": "trans",
+      "path": [
+        "account",
+        "trans"
+      ],
+      "joins": [
+        "trans.account_id = account.account_id"
+      ],
+      "description": "Path from account to trans",
+      "frequency": 0
+    },
+    "card->account": {
+      "source_table": "card",
+      "target_table": "account",
+      "path": [
+        "card",
+        "disp",
+        "account"
+      ],
+      "joins": [
+        "card.disp_id = disp.disp_id",
+        "disp.account_id = account.account_id"
+      ],
+      "description": "Path from card to account",
+      "frequency": 0
+    },
+    "card->client": {
+      "source_table": "card",
+      "target_table": "client",
+      "path": [
+        "card",
+        "disp",
+        "client"
+      ],
+      "joins": [
+        "card.disp_id = disp.disp_id",
+        "disp.client_id = client.client_id"
+      ],
+      "description": "Path from card to client",
+      "frequency": 0
+    },
+    "card->disp": {
+      "source_table": "card",
+      "target_table": "disp",
+      "path": [
+        "card",
+        "disp"
+      ],
+      "joins": [
+        "card.disp_id = disp.disp_id"
+      ],
+      "description": "Path from card to disp",
+      "frequency": 0
+    },
+    "card->district": {
+      "source_table": "card",
+      "target_table": "district",
+      "path": [
+        "card",
+        "disp",
+        "client",
+        "district"
+      ],
+      "joins": [
+        "card.disp_id = disp.disp_id",
+        "disp.client_id = client.client_id",
+        "client.district_id = district.district_id"
+      ],
+      "description": "Path from card to district",
+      "frequency": 0
+    },
+    "card->loan": {
+      "source_table": "card",
+      "target_table": "loan",
+      "path": [
+        "card",
+        "disp",
+        "loan"
+      ],
+      "joins": [
+        "card.disp_id = disp.disp_id",
+        "disp.account_id = loan.account_id"
+      ],
+      "description": "Path from card to loan",
+      "frequency": 0
+    },
+    "card->order": {
+      "source_table": "card",
+      "target_table": "order",
+      "path": [
+        "card",
+        "disp",
+        "order"
+      ],
+      "joins": [
+        "card.disp_id = disp.disp_id",
+        "disp.account_id = order.account_id"
+      ],
+      "description": "Path from card to order",
+      "frequency": 0
+    },
+    "card->trans": {
+      "source_table": "card",
+      "target_table": "trans",
+      "path": [
+        "card",
+        "trans"
+      ],
+      "joins": [
+        "card.type = trans.type"
+      ],
+      "description": "Path from card to trans",
+      "frequency": 0
+    },
+    "client->account": {
+      "source_table": "client",
+      "target_table": "account",
+      "path": [
+        "client",
+        "account"
+      ],
+      "joins": [
+        "account.district_id = client.district_id"
+      ],
+      "description": "Path from client to account",
+      "frequency": 0
+    },
+    "client->card": {
+      "source_table": "client",
+      "target_table": "card",
+      "path": [
+        "client",
+        "card"
+      ],
+      "joins": [],
+      "description": "Path from client to card",
+      "frequency": 0
+    },
+    "client->disp": {
+      "source_table": "client",
+      "target_table": "disp",
+      "path": [
+        "client",
+        "disp"
+      ],
+      "joins": [
+        "disp.client_id = client.client_id"
+      ],
+      "description": "Path from client to disp",
+      "frequency": 0
+    },
+    "client->district": {
+      "source_table": "client",
+      "target_table": "district",
+      "path": [
+        "client",
+        "district"
+      ],
+      "joins": [
+        "client.district_id = district.district_id"
+      ],
+      "description": "Path from client to district",
+      "frequency": 0
+    },
+    "client->loan": {
+      "source_table": "client",
+      "target_table": "loan",
+      "path": [
+        "client",
+        "disp",
+        "loan"
+      ],
+      "joins": [
+        "disp.client_id = client.client_id",
+        "disp.account_id = loan.account_id"
+      ],
+      "description": "Path from client to loan",
+      "frequency": 0
+    },
+    "client->order": {
+      "source_table": "client",
+      "target_table": "order",
+      "path": [
+        "client",
+        "disp",
+        "order"
+      ],
+      "joins": [
+        "disp.client_id = client.client_id",
+        "disp.account_id = order.account_id"
+      ],
+      "description": "Path from client to order",
+      "frequency": 0
+    },
+    "client->trans": {
+      "source_table": "client",
+      "target_table": "trans",
+      "path": [
+        "client",
+        "disp",
+        "trans"
+      ],
+      "joins": [
+        "disp.client_id = client.client_id",
+        "disp.account_id = trans.account_id"
+      ],
+      "description": "Path from client to trans",
+      "frequency": 0
+    },
+    "disp->account": {
+      "source_table": "disp",
+      "target_table": "account",
+      "path": [
+        "disp",
+        "account"
+      ],
+      "joins": [
+        "disp.account_id = account.account_id"
+      ],
+      "description": "Path from disp to account",
+      "frequency": 0
+    },
+    "disp->card": {
+      "source_table": "disp",
+      "target_table": "card",
+      "path": [
+        "disp",
+        "card"
+      ],
+      "joins": [
+        "card.disp_id = disp.disp_id"
+      ],
+      "description": "Path from disp to card",
+      "frequency": 0
+    },
+    "disp->client": {
+      "source_table": "disp",
+      "target_table": "client",
+      "path": [
+        "disp",
+        "client"
+      ],
+      "joins": [
+        "disp.client_id = client.client_id"
+      ],
+      "description": "Path from disp to client",
+      "frequency": 0
+    },
+    "disp->district": {
+      "source_table": "disp",
+      "target_table": "district",
+      "path": [
+        "disp",
+        "client",
+        "district"
+      ],
+      "joins": [
+        "disp.client_id = client.client_id",
+        "client.district_id = district.district_id"
+      ],
+      "description": "Path from disp to district",
+      "frequency": 0
+    },
+    "disp->loan": {
+      "source_table": "disp",
+      "target_table": "loan",
+      "path": [
+        "disp",
+        "loan"
+      ],
+      "joins": [
+        "disp.account_id = loan.account_id"
+      ],
+      "description": "Path from disp to loan",
+      "frequency": 0
+    },
+    "disp->order": {
+      "source_table": "disp",
+      "target_table": "order",
+      "path": [
+        "disp",
+        "order"
+      ],
+      "joins": [
+        "disp.account_id = order.account_id"
+      ],
+      "description": "Path from disp to order",
+      "frequency": 0
+    },
+    "disp->trans": {
+      "source_table": "disp",
+      "target_table": "trans",
+      "path": [
+        "disp",
+        "trans"
+      ],
+      "joins": [
+        "disp.account_id = trans.account_id"
+      ],
+      "description": "Path from disp to trans",
+      "frequency": 0
+    },
+    "district->account": {
+      "source_table": "district",
+      "target_table": "account",
+      "path": [
+        "district",
+        "account"
+      ],
+      "joins": [
+        "account.district_id = district.district_id"
+      ],
+      "description": "Path from district to account",
+      "frequency": 0
+    },
+    "district->card": {
+      "source_table": "district",
+      "target_table": "card",
+      "path": [
+        "district",
+        "client",
+        "card"
+      ],
+      "joins": [
+        "client.district_id = district.district_id"
+      ],
+      "description": "Path from district to card",
+      "frequency": 0
+    },
+    "district->client": {
+      "source_table": "district",
+      "target_table": "client",
+      "path": [
+        "district",
+        "client"
+      ],
+      "joins": [
+        "client.district_id = district.district_id"
+      ],
+      "description": "Path from district to client",
+      "frequency": 0
+    },
+    "district->disp": {
+      "source_table": "district",
+      "target_table": "disp",
+      "path": [
+        "district",
+        "account",
+        "disp"
+      ],
+      "joins": [
+        "account.district_id = district.district_id",
+        "disp.account_id = account.account_id"
+      ],
+      "description": "Path from district to disp",
+      "frequency": 0
+    },
+    "district->loan": {
+      "source_table": "district",
+      "target_table": "loan",
+      "path": [
+        "district",
+        "account",
+        "loan"
+      ],
+      "joins": [
+        "account.district_id = district.district_id",
+        "loan.account_id = account.account_id"
+      ],
+      "description": "Path from district to loan",
+      "frequency": 0
+    },
+    "district->order": {
+      "source_table": "district",
+      "target_table": "order",
+      "path": [
+        "district",
+        "account",
+        "order"
+      ],
+      "joins": [
+        "account.district_id = district.district_id",
+        "order.account_id = account.account_id"
+      ],
+      "description": "Path from district to order",
+      "frequency": 0
+    },
+    "district->trans": {
+      "source_table": "district",
+      "target_table": "trans",
+      "path": [
+        "district",
+        "account",
+        "trans"
+      ],
+      "joins": [
+        "account.district_id = district.district_id",
+        "trans.account_id = account.account_id"
+      ],
+      "description": "Path from district to trans",
+      "frequency": 0
+    },
+    "loan->account": {
+      "source_table": "loan",
+      "target_table": "account",
+      "path": [
+        "loan",
+        "account"
+      ],
+      "joins": [
+        "loan.account_id = account.account_id"
+      ],
+      "description": "Path from loan to account",
+      "frequency": 0
+    },
+    "loan->card": {
+      "source_table": "loan",
+      "target_table": "card",
+      "path": [
+        "loan",
+        "disp",
+        "card"
+      ],
+      "joins": [
+        "disp.account_id = loan.account_id",
+        "card.disp_id = disp.disp_id"
+      ],
+      "description": "Path from loan to card",
+      "frequency": 0
+    },
+    "loan->client": {
+      "source_table": "loan",
+      "target_table": "client",
+      "path": [
+        "loan",
+        "account",
+        "client"
+      ],
+      "joins": [
+        "loan.account_id = account.account_id",
+        "account.district_id = client.district_id"
+      ],
+      "description": "Path from loan to client",
+      "frequency": 0
+    },
+    "loan->disp": {
+      "source_table": "loan",
+      "target_table": "disp",
+      "path": [
+        "loan",
+        "disp"
+      ],
+      "joins": [
+        "disp.account_id = loan.account_id"
+      ],
+      "description": "Path from loan to disp",
+      "frequency": 0
+    },
+    "loan->district": {
+      "source_table": "loan",
+      "target_table": "district",
+      "path": [
+        "loan",
+        "account",
+        "district"
+      ],
+      "joins": [
+        "loan.account_id = account.account_id",
+        "account.district_id = district.district_id"
+      ],
+      "description": "Path from loan to district",
+      "frequency": 0
+    },
+    "loan->order": {
+      "source_table": "loan",
+      "target_table": "order",
+      "path": [
+        "loan",
+        "order"
+      ],
+      "joins": [
+        "loan.account_id = order.account_id"
+      ],
+      "description": "Path from loan to order",
+      "frequency": 0
+    },
+    "loan->trans": {
+      "source_table": "loan",
+      "target_table": "trans",
+      "path": [
+        "loan",
+        "trans"
+      ],
+      "joins": [
+        "loan.account_id = trans.account_id"
+      ],
+      "description": "Path from loan to trans",
+      "frequency": 0
+    },
+    "order->account": {
+      "source_table": "order",
+      "target_table": "account",
+      "path": [
+        "order",
+        "account"
+      ],
+      "joins": [
+        "order.account_id = account.account_id"
+      ],
+      "description": "Path from order to account",
+      "frequency": 0
+    },
+    "order->card": {
+      "source_table": "order",
+      "target_table": "card",
+      "path": [
+        "order",
+        "disp",
+        "card"
+      ],
+      "joins": [
+        "disp.account_id = order.account_id",
+        "card.disp_id = disp.disp_id"
+      ],
+      "description": "Path from order to card",
+      "frequency": 0
+    },
+    "order->client": {
+      "source_table": "order",
+      "target_table": "client",
+      "path": [
+        "order",
+        "account",
+        "client"
+      ],
+      "joins": [
+        "order.account_id = account.account_id",
+        "account.district_id = client.district_id"
+      ],
+      "description": "Path from order to client",
+      "frequency": 0
+    },
+    "order->disp": {
+      "source_table": "order",
+      "target_table": "disp",
+      "path": [
+        "order",
+        "disp"
+      ],
+      "joins": [
+        "disp.account_id = order.account_id"
+      ],
+      "description": "Path from order to disp",
+      "frequency": 0
+    },
+    "order->district": {
+      "source_table": "order",
+      "target_table": "district",
+      "path": [
+        "order",
+        "account",
+        "district"
+      ],
+      "joins": [
+        "order.account_id = account.account_id",
+        "account.district_id = district.district_id"
+      ],
+      "description": "Path from order to district",
+      "frequency": 0
+    },
+    "order->loan": {
+      "source_table": "order",
+      "target_table": "loan",
+      "path": [
+        "order",
+        "loan"
+      ],
+      "joins": [
+        "loan.account_id = order.account_id"
+      ],
+      "description": "Path from order to loan",
+      "frequency": 0
+    },
+    "order->trans": {
+      "source_table": "order",
+      "target_table": "trans",
+      "path": [
+        "order",
+        "trans"
+      ],
+      "joins": [
+        "order.account_id = trans.account_id"
+      ],
+      "description": "Path from order to trans",
+      "frequency": 0
+    },
+    "trans->account": {
+      "source_table": "trans",
+      "target_table": "account",
+      "path": [
+        "trans",
+        "account"
+      ],
+      "joins": [
+        "trans.account_id = account.account_id"
+      ],
+      "description": "Path from trans to account",
+      "frequency": 0
+    },
+    "trans->card": {
+      "source_table": "trans",
+      "target_table": "card",
+      "path": [
+        "trans",
+        "card"
+      ],
+      "joins": [
+        "card.type = trans.type"
+      ],
+      "description": "Path from trans to card",
+      "frequency": 0
+    },
+    "trans->client": {
+      "source_table": "trans",
+      "target_table": "client",
+      "path": [
+        "trans",
+        "account",
+        "client"
+      ],
+      "joins": [
+        "trans.account_id = account.account_id",
+        "account.district_id = client.district_id"
+      ],
+      "description": "Path from trans to client",
+      "frequency": 0
+    },
+    "trans->disp": {
+      "source_table": "trans",
+      "target_table": "disp",
+      "path": [
+        "trans",
+        "disp"
+      ],
+      "joins": [
+        "disp.account_id = trans.account_id"
+      ],
+      "description": "Path from trans to disp",
+      "frequency": 0
+    },
+    "trans->district": {
+      "source_table": "trans",
+      "target_table": "district",
+      "path": [
+        "trans",
+        "account",
+        "district"
+      ],
+      "joins": [
+        "trans.account_id = account.account_id",
+        "account.district_id = district.district_id"
+      ],
+      "description": "Path from trans to district",
+      "frequency": 0
+    },
+    "trans->loan": {
+      "source_table": "trans",
+      "target_table": "loan",
+      "path": [
+        "trans",
+        "loan"
+      ],
+      "joins": [
+        "loan.account_id = trans.account_id"
+      ],
+      "description": "Path from trans to loan",
+      "frequency": 0
+    },
+    "trans->order": {
+      "source_table": "trans",
+      "target_table": "order",
+      "path": [
+        "trans",
+        "order"
+      ],
+      "joins": [
+        "order.account_id = trans.account_id"
+      ],
+      "description": "Path from trans to order",
+      "frequency": 0
+    }
+  },
+  "statistics": {
+    "node_count": 63,
+    "edge_count": 93,
+    "path_count": 56
+  }
+}

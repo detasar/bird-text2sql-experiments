@@ -1,0 +1,42 @@
+[project]
+name = "bird-benchmark"
+version = "0.1.0"
+description = "BIRD SQL Benchmark - Comparing text-to-SQL approaches"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.39.0",
+    "sqlalchemy>=2.0.0",
+    "pandas>=2.0.0",
+    "faiss-cpu>=1.7.4",
+    "sentence-transformers>=2.2.0",
+    "owlready2>=0.46",
+    "rdflib>=7.0.0",
+    "tqdm>=4.66.0",
+    "rich>=13.0.0",
+    "python-dotenv>=1.0.0",
+    "datasets>=2.14.0",
+    "huggingface-hub>=0.19.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "ipykernel>=6.0.0",
+    "jupyter>=1.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true

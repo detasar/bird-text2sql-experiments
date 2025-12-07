@@ -1,0 +1,21 @@
+{
+  "question": "List out the account numbers of clients who are youngest and have highest average salary?",
+  "evidence": "A11 refers to average salary",
+  "ground_truth_sql": "SELECT T1.account_id  FROM account AS T1 INNER JOIN disp AS T2 ON T1.account_id = T2.account_id INNER JOIN client AS T3 ON T2.client_id = T3.client_id INNER JOIN district AS T4 on T4.district_id = T1.district_id WHERE T2.client_id = ( SELECT client_id FROM client ORDER BY birth_date DESC LIMIT 1) GROUP BY T4.A11, T1.account_id",
+  "generated_sql": "SELECT T1.account_id\nFROM account AS T1\nINNER JOIN disp AS T2 ON T1.account_id = T2.account_id\nINNER JOIN client AS T3 ON T2.client_id = T3.client_id\nINNER JOIN district AS T4 ON T3.district_id = T4.district_id\nWHERE T3.birth_date = (SELECT MAX(birth_date) FROM client)\nAND T4.A11 = (SELECT MAX(A11) FROM district)",
+  "ground_truth_result": [
+    {
+      "account_id": 2836
+    }
+  ],
+  "generated_result": [],
+  "is_correct": false,
+  "metadata": {
+    "success": true,
+    "row_count": 0,
+    "refinement_iterations": 0,
+    "model_used": "gpt-4o",
+    "confidence": 0.8999999999999999,
+    "errors": []
+  }
+}

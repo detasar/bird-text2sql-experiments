@@ -1,0 +1,953 @@
+{
+  "db_id": "financial",
+  "value_mappings": {
+    "t1.a3": {
+      "east bohemia": "east Bohemia",
+      "south bohemia": "south Bohemia",
+      "north bohemia": "north Bohemia",
+      "prague": "Prague"
+    },
+    "t2.frequency": {
+      "after transaction": "POPLATEK PO OBRATU",
+      "weekly": "POPLATEK TYDNE",
+      "monthly": "POPLATEK MESICNE"
+    },
+    "t3.a3": {
+      "prague": "Prague"
+    },
+    "t1.gender": {
+      "f": "F",
+      "m": "M"
+    },
+    "t2.a3": {
+      "north bohemia": "north Bohemia",
+      "prague": "Prague",
+      "south bohemia": "south Bohemia",
+      "east bohemia": "east Bohemia"
+    },
+    "client.gender": {
+      "f": "F",
+      "customers refer to clients; female": "F",
+      "a2 has region names; woman and female share the same meaning; female": "F",
+      "female": "F",
+      "percentage of the male clients = divide(count(male clients), count(clients)) * 100; male": "M",
+      "a2 refers to districts; female": "F",
+      "male": "M",
+      "growth rate = (sum of amount_1997 - sum of amount_1996) / (sum of amount_1996) * 100%; male": "M",
+      "man and male": "M",
+      "man": "M",
+      "woman": "F",
+      "men": "M",
+      "women": "F",
+      "m": "M"
+    },
+    "t2.type": {
+      "owner": "OWNER",
+      "disponent": "DISPONENT"
+    },
+    "t1.frequency": {
+      "weekly": "POPLATEK TYDNE",
+      "after transaction": "POPLATEK PO OBRATU",
+      "monthly": "POPLATEK MESICNE"
+    },
+    "t2.gender": {
+      "f": "F"
+    },
+    "t1.a2": {
+      "sokolov": "Sokolov",
+      "litomerice": "Litomerice",
+      "decin": "Decin",
+      "tabor": "Tabor",
+      "jesenik": "Jesenik"
+    },
+    "t2.a2": {
+      "jesenik": "Jesenik",
+      "prachatice": "Prachatice",
+      "pisek": "Pisek",
+      "hl.m. praha": "Hl.m. Praha",
+      "beroun": "Beroun"
+    },
+    "loan.status": {
+      "a": "A",
+      "c": "C",
+      "finished paid": "A",
+      "contract finished no problems": "A",
+      "paid off": "A",
+      "finished unpaid": "B",
+      "contract finished loan not paid": "B",
+      "running ok": "C",
+      "running contract ok": "C",
+      "running debt": "D",
+      "in debt": "D",
+      "client in debt": "D",
+      "b": "B",
+      "d": "D"
+    },
+    "t1.status": {
+      "d": "D"
+    },
+    "account.frequency": {
+      "monthly": "POPLATEK MESICNE",
+      "monthly issuance": "POPLATEK MESICNE",
+      "per month": "POPLATEK MESICNE",
+      "weekly": "POPLATEK TYDNE",
+      "weekly issuance": "POPLATEK TYDNE",
+      "per week": "POPLATEK TYDNE",
+      "after transaction": "POPLATEK PO OBRATU",
+      "issuance after transaction": "POPLATEK PO OBRATU",
+      "poplatek mesicne": "POPLATEK MESICNE",
+      "poplatek tydne": "POPLATEK TYDNE",
+      "poplatek po obratu": "POPLATEK PO OBRATU"
+    },
+    "trans.type": {
+      "non-credit card withdraws": "VYDAJ",
+      "credit": "PRIJEM",
+      "income": "PRIJEM",
+      "incoming": "PRIJEM",
+      "debit": "VYDAJ",
+      "withdrawal": "VYDAJ",
+      "expense": "VYDAJ",
+      "outgoing": "VYDAJ",
+      "cash withdrawal": "VYBER",
+      "prijem": "PRIJEM",
+      "vydaj": "VYDAJ",
+      "vyber": "VYBER"
+    },
+    "t3.type": {
+      "withdrawal": "VYDAJ",
+      "junior": "junior"
+    },
+    "t1.operation": {
+      "card withdrawal": "VYBER KARTOU"
+    },
+    "t3.status": {
+      "c": "C",
+      "a": "A"
+    },
+    "t3.a2": {
+      "pisek": "Pisek"
+    },
+    "t1.type": {
+      "gold": "gold",
+      "classic": "classic",
+      "owner": "OWNER",
+      "junior": "junior"
+    },
+    "t3.bank": {
+      "ab": "AB"
+    },
+    "card.type": {
+      "gold": "gold",
+      "the credit card is high-level": "gold",
+      "gold card": "gold",
+      "gold credit card": "gold",
+      "classic card": "classic",
+      "classic credit card": "classic",
+      "junior card": "junior",
+      "junior credit card": "junior",
+      "classic": "classic",
+      "junior": "junior"
+    },
+    "t4.operation": {
+      "withdrawal": "VYBER"
+    },
+    "t4.gender": {
+      "m": "M"
+    },
+    "trans.operation": {
+      "card withdrawal": "VYBER KARTOU",
+      "cash deposit": "VKLAD",
+      "deposit": "VKLAD",
+      "collection from another bank": "PREVOD Z UCTU",
+      "transfer from": "PREVOD Z UCTU",
+      "remittance to another bank": "PREVOD NA UCET",
+      "transfer to": "PREVOD NA UCET",
+      "withdrawal": "VYBER",
+      "credit card withdrawal": "VYBER KARTOU",
+      "vklad": "VKLAD",
+      "prevod z uctu": "PREVOD Z UCTU",
+      "prevod na ucet": "PREVOD NA UCET",
+      "vyber": "VYBER",
+      "vyber kartou": "VYBER KARTOU"
+    },
+    "district.a3": {
+      "north bohemia": "north Bohemia"
+    },
+    "disp.type": {
+      "owner": "OWNER",
+      "disponent": "DISPONENT",
+      "; eligible for loans": "OWNER",
+      "account owner": "OWNER",
+      "user": "DISPONENT",
+      "authorized user": "DISPONENT"
+    },
+    "t3.gender": {
+      "m": "M"
+    },
+    "trans.k_symbol": {
+      "household payment": "SIPO",
+      "household": "SIPO",
+      "payment for statement": "SLUZBY",
+      "statement": "SLUZBY",
+      "loan payment": "UVER",
+      "insurance payment": "POJISTNE",
+      "insurance": "POJISTNE",
+      "pension": "DUCHOD",
+      "interest": "UROK",
+      "sanction interest": "SANKC. UROK",
+      "negative balance": "SANKC. UROK",
+      "sipo": "SIPO",
+      "sluzby": "SLUZBY",
+      "uver": "UVER",
+      " ": " ",
+      "pojistne": "POJISTNE",
+      "duchod": "DUCHOD",
+      "urok": "UROK",
+      "sankc. urok": "SANKC. UROK"
+    },
+    "order.k_symbol": {
+      "household payment": "SIPO",
+      "household": "SIPO",
+      "loan payment": "UVER",
+      "insurance payment": "POJISTNE",
+      "insurance": "POJISTNE",
+      "leasing": "LEASING",
+      "sipo": "SIPO",
+      "uver": "UVER",
+      "": "",
+      "pojistne": "POJISTNE"
+    },
+    "district.A3": {
+      "prague": "Prague",
+      "central bohemia": "central Bohemia",
+      "south bohemia": "south Bohemia",
+      "west bohemia": "west Bohemia",
+      "north bohemia": "north Bohemia",
+      "east bohemia": "east Bohemia",
+      "south moravia": "south Moravia",
+      "north moravia": "north Moravia"
+    },
+    "account.date": {
+      "1995-03-24": "1995-03-24",
+      "1993-02-26": "1993-02-26",
+      "1997-07-07": "1997-07-07",
+      "1996-02-21": "1996-02-21",
+      "1997-05-30": "1997-05-30",
+      "1994-09-27": "1994-09-27",
+      "1996-11-24": "1996-11-24",
+      "1995-09-21": "1995-09-21",
+      "1993-01-27": "1993-01-27",
+      "1996-08-28": "1996-08-28",
+      "1995-10-10": "1995-10-10",
+      "1997-04-15": "1997-04-15",
+      "1997-08-17": "1997-08-17",
+      "1996-11-27": "1996-11-27",
+      "1993-10-02": "1993-10-02",
+      "1997-09-23": "1997-09-23",
+      "1997-01-08": "1997-01-08",
+      "1993-05-26": "1993-05-26",
+      "1995-04-07": "1995-04-07",
+      "1996-08-24": "1996-08-24"
+    },
+    "card.issued": {
+      "1998-10-16": "1998-10-16",
+      "1998-03-13": "1998-03-13",
+      "1995-09-03": "1995-09-03",
+      "1998-11-26": "1998-11-26",
+      "1995-04-24": "1995-04-24",
+      "1998-06-11": "1998-06-11",
+      "1998-05-20": "1998-05-20",
+      "1997-10-25": "1997-10-25",
+      "1996-12-07": "1996-12-07",
+      "1996-09-11": "1996-09-11",
+      "1994-06-29": "1994-06-29",
+      "1996-02-17": "1996-02-17",
+      "1995-03-05": "1995-03-05",
+      "1998-06-23": "1998-06-23",
+      "1998-06-07": "1998-06-07",
+      "1995-08-25": "1995-08-25",
+      "1997-09-09": "1997-09-09",
+      "1998-12-02": "1998-12-02",
+      "1998-02-26": "1998-02-26",
+      "1997-01-11": "1997-01-11"
+    },
+    "client.birth_date": {
+      "1970-12-13": "1970-12-13",
+      "1945-02-04": "1945-02-04",
+      "1940-10-09": "1940-10-09",
+      "1956-12-01": "1956-12-01",
+      "1960-07-03": "1960-07-03",
+      "1919-09-22": "1919-09-22",
+      "1929-01-25": "1929-01-25",
+      "1938-02-21": "1938-02-21",
+      "1935-10-16": "1935-10-16",
+      "1943-05-01": "1943-05-01",
+      "1950-08-22": "1950-08-22",
+      "1981-02-20": "1981-02-20",
+      "1974-05-29": "1974-05-29",
+      "1942-06-22": "1942-06-22",
+      "1918-08-28": "1918-08-28",
+      "1919-02-25": "1919-02-25",
+      "1934-10-13": "1934-10-13",
+      "1931-04-05": "1931-04-05",
+      "1942-12-28": "1942-12-28",
+      "1979-01-04": "1979-01-04"
+    },
+    "district.A2": {
+      "hl.m. praha": "Hl.m. Praha",
+      "benesov": "Benesov",
+      "beroun": "Beroun",
+      "kladno": "Kladno",
+      "kolin": "Kolin",
+      "kutna hora": "Kutna Hora",
+      "melnik": "Melnik",
+      "mlada boleslav": "Mlada Boleslav",
+      "nymburk": "Nymburk",
+      "praha - vychod": "Praha - vychod",
+      "praha - zapad": "Praha - zapad",
+      "pribram": "Pribram",
+      "rakovnik": "Rakovnik",
+      "ceske budejovice": "Ceske Budejovice",
+      "cesky krumlov": "Cesky Krumlov",
+      "jindrichuv hradec": "Jindrichuv Hradec",
+      "pelhrimov": "Pelhrimov",
+      "pisek": "Pisek",
+      "prachatice": "Prachatice",
+      "strakonice": "Strakonice"
+    },
+    "district.A4": {
+      "1204953": "1204953",
+      "88884": "88884",
+      "75232": "75232",
+      "149893": "149893",
+      "95616": "95616",
+      "77963": "77963",
+      "94725": "94725",
+      "112065": "112065",
+      "81344": "81344",
+      "92084": "92084",
+      "75637": "75637",
+      "107870": "107870",
+      "53921": "53921",
+      "177686": "177686",
+      "58796": "58796",
+      "93931": "93931",
+      "74062": "74062",
+      "70699": "70699",
+      "51428": "51428",
+      "70646": "70646"
+    },
+    "district.A5": {
+      "0": "0",
+      "80": "80",
+      "55": "55",
+      "63": "63",
+      "65": "65",
+      "60": "60",
+      "38": "38",
+      "95": "95",
+      "61": "61",
+      "35": "35",
+      "84": "84",
+      "69": "69",
+      "22": "22",
+      "74": "74",
+      "99": "99",
+      "50": "50",
+      "94": "94",
+      "87": "87",
+      "21": "21",
+      "25": "25"
+    },
+    "district.A6": {
+      "0": "0",
+      "26": "26",
+      "29": "29",
+      "30": "30",
+      "23": "23",
+      "28": "28",
+      "19": "19",
+      "36": "36",
+      "22": "22",
+      "27": "27",
+      "16": "16",
+      "21": "21",
+      "15": "15",
+      "13": "13",
+      "11": "11",
+      "14": "14",
+      "33": "33",
+      "10": "10",
+      "12": "12",
+      "17": "17"
+    },
+    "district.A7": {
+      "0": "0",
+      "6": "6",
+      "4": "4",
+      "1": "1",
+      "7": "7",
+      "9": "9",
+      "10": "10",
+      "2": "2",
+      "3": "3",
+      "5": "5",
+      "8": "8",
+      "18": "18",
+      "14": "14",
+      "20": "20",
+      "13": "13",
+      "11": "11",
+      "12": "12"
+    },
+    "loan.date": {
+      "1994-01-05": "1994-01-05",
+      "1996-04-29": "1996-04-29",
+      "1997-12-08": "1997-12-08",
+      "1998-10-14": "1998-10-14",
+      "1998-04-19": "1998-04-19",
+      "1996-05-02": "1996-05-02",
+      "1997-08-10": "1997-08-10",
+      "1997-12-06": "1997-12-06",
+      "1998-12-05": "1998-12-05",
+      "1997-09-08": "1997-09-08",
+      "1996-11-06": "1996-11-06",
+      "1994-05-31": "1994-05-31",
+      "1997-04-10": "1997-04-10",
+      "1998-07-12": "1998-07-12",
+      "1998-12-02": "1998-12-02",
+      "1994-11-03": "1994-11-03",
+      "1998-05-30": "1998-05-30",
+      "1998-11-25": "1998-11-25",
+      "1997-05-03": "1997-05-03",
+      "1997-07-11": "1997-07-11"
+    },
+    "order.bank_to": {
+      "yz": "YZ",
+      "st": "ST",
+      "qr": "QR",
+      "wx": "WX",
+      "cd": "CD",
+      "ab": "AB",
+      "uv": "UV",
+      "gh": "GH",
+      "ij": "IJ",
+      "kl": "KL",
+      "ef": "EF",
+      "mn": "MN",
+      "op": "OP"
+    },
+    "trans.date": {
+      "1995-03-24": "1995-03-24",
+      "1995-04-13": "1995-04-13",
+      "1995-05-13": "1995-05-13",
+      "1995-06-13": "1995-06-13",
+      "1995-07-13": "1995-07-13",
+      "1995-08-13": "1995-08-13",
+      "1995-09-13": "1995-09-13",
+      "1995-10-13": "1995-10-13",
+      "1995-11-13": "1995-11-13",
+      "1995-12-13": "1995-12-13",
+      "1996-01-13": "1996-01-13",
+      "1996-02-13": "1996-02-13",
+      "1996-03-13": "1996-03-13",
+      "1996-04-13": "1996-04-13",
+      "1996-05-13": "1996-05-13",
+      "1996-06-13": "1996-06-13",
+      "1996-07-13": "1996-07-13",
+      "1996-08-13": "1996-08-13",
+      "1996-09-13": "1996-09-13",
+      "1996-10-13": "1996-10-13"
+    },
+    "trans.bank": {
+      "ab": "AB",
+      "yz": "YZ",
+      "st": "ST",
+      "qr": "QR",
+      "wx": "WX",
+      "cd": "CD",
+      "uv": "UV",
+      "kl": "KL",
+      "gh": "GH",
+      "op": "OP",
+      "ij": "IJ",
+      "ef": "EF",
+      "mn": "MN"
+    }
+  },
+  "column_meanings": {
+    "district.A12": "unemploymant rate 1995",
+    "district.A13": "unemploymant rate in 1996",
+    "district.A11": "average salary",
+    "district.A3": "region",
+    "district.A2": "district name",
+    "account.account_id": "Unique identifier for the account",
+    "account.district_id": "District where the account is registered",
+    "account.frequency": "Frequency of statement issuance (monthly/weekly/after transaction)",
+    "account.date": "Date when the account was created",
+    "card.card_id": "Unique identifier for the card",
+    "card.disp_id": "Disposition ID linking card to account",
+    "card.type": "Type of card (gold/classic/junior)",
+    "card.issued": "Date when the card was issued",
+    "client.client_id": "Unique identifier for the client",
+    "client.gender": "Gender of the client (M/F)",
+    "client.birth_date": "Birth date of the client",
+    "client.district_id": "District where the client lives",
+    "disp.disp_id": "Unique identifier for the disposition",
+    "disp.client_id": "Client associated with this disposition",
+    "disp.account_id": "Account associated with this disposition",
+    "disp.type": "Type of disposition (OWNER/DISPONENT)",
+    "district.district_id": "Unique identifier for the district",
+    "district.A4": "Number of inhabitants",
+    "district.A5": "Number of municipalities with inhabitants < 499",
+    "district.A6": "Number of municipalities with inhabitants 500-1999",
+    "district.A7": "Number of municipalities with inhabitants 2000-9999",
+    "district.A8": "Number of municipalities with inhabitants > 10000",
+    "district.A9": "Number of cities",
+    "district.A10": "Ratio of urban inhabitants",
+    "district.A14": "Number of entrepreneurs per 1000 inhabitants",
+    "district.A15": "Number of committed crimes 1995",
+    "district.A16": "Number of committed crimes 1996",
+    "loan.loan_id": "Unique identifier for the loan",
+    "loan.account_id": "Account associated with this loan",
+    "loan.date": "Date when the loan was granted",
+    "loan.amount": "Amount of the loan",
+    "loan.duration": "Duration of the loan in months",
+    "loan.payments": "Monthly payment amount",
+    "loan.status": "Status of the loan (A=finished paid, B=finished unpaid, C=running OK, D=running in debt)",
+    "order.order_id": "Unique identifier for the payment order",
+    "order.account_id": "Account from which the order is issued",
+    "order.bank_to": "Bank code of the recipient",
+    "order.account_to": "Account number of the recipient",
+    "order.amount": "Amount of the payment order",
+    "order.k_symbol": "Characterization of the payment (SIPO/UVER/etc)",
+    "trans.trans_id": "Unique identifier for the transaction",
+    "trans.account_id": "Account associated with this transaction",
+    "trans.date": "Date of the transaction",
+    "trans.type": "Type of transaction (PRIJEM=credit, VYDAJ=withdrawal)",
+    "trans.operation": "Mode of transaction",
+    "trans.amount": "Amount of the transaction",
+    "trans.balance": "Balance after the transaction",
+    "trans.k_symbol": "Characterization of the transaction",
+    "trans.bank": "Bank of the partner",
+    "trans.account": "Account of the partner"
+  },
+  "join_patterns": [
+    {
+      "tables": [
+        "client",
+        "disp",
+        "card"
+      ],
+      "join_conditions": [
+        "client.client_id = disp.client_id",
+        "disp.disp_id = card.disp_id"
+      ],
+      "description": "Client to Card via Disposition (CRITICAL: cards link through disp, not directly)",
+      "frequency": 100
+    },
+    {
+      "tables": [
+        "client",
+        "disp",
+        "account"
+      ],
+      "join_conditions": [
+        "client.client_id = disp.client_id",
+        "disp.account_id = account.account_id"
+      ],
+      "description": "Client to Account via Disposition",
+      "frequency": 100
+    },
+    {
+      "tables": [
+        "account",
+        "loan"
+      ],
+      "join_conditions": [
+        "account.account_id = loan.account_id"
+      ],
+      "description": "Account to Loan (direct FK relationship)",
+      "frequency": 90
+    },
+    {
+      "tables": [
+        "account",
+        "district"
+      ],
+      "join_conditions": [
+        "account.district_id = district.district_id"
+      ],
+      "description": "Account to District",
+      "frequency": 80
+    },
+    {
+      "tables": [
+        "client",
+        "district"
+      ],
+      "join_conditions": [
+        "client.district_id = district.district_id"
+      ],
+      "description": "Client to District",
+      "frequency": 80
+    },
+    {
+      "tables": [
+        "account",
+        "trans"
+      ],
+      "join_conditions": [
+        "account.account_id = trans.account_id"
+      ],
+      "description": "Account to Transactions",
+      "frequency": 70
+    },
+    {
+      "tables": [
+        "account",
+        "order"
+      ],
+      "join_conditions": [
+        "account.account_id = \"order\".account_id"
+      ],
+      "description": "Account to Orders (note: order is reserved word)",
+      "frequency": 60
+    }
+  ],
+  "business_rules": [],
+  "compound_terms": [
+    "order with",
+    "transaction amount",
+    "lowest approved",
+    "that client",
+    "after transaction",
+    "credit card withdrawal",
+    "account holders",
+    "north Bohemia",
+    "client whose",
+    "weekly issuance",
+    "urban inhabitants",
+    "female client",
+    "were born",
+    "account balance",
+    "account opening",
+    "female customers",
+    "account owner",
+    "crimes were",
+    "west Bohemia",
+    "id, district",
+    "classic card",
+    "card withdrawal",
+    "district name",
+    "account numbers",
+    "issued after",
+    "per week",
+    "south Bohemia",
+    "savings account",
+    "made by",
+    "bank account",
+    "district id",
+    "central Bohemia",
+    "east Bohemia",
+    "account opened,",
+    "list all",
+    "born between",
+    "districts have",
+    "opened his/her",
+    "branch location",
+    "before 1997",
+    "client number",
+    "male customers",
+    "account id",
+    "east bohemia",
+    "accounts from",
+    "list out",
+    "junior credit",
+    "this account",
+    "south bohemia",
+    "24 months",
+    "number 9",
+    "monthly issuance",
+    "have account",
+    "more than",
+    "account number",
+    "crime rate",
+    "less than",
+    "was his/her",
+    "still running",
+    "no issue.",
+    "average amount",
+    "level credit",
+    "district has",
+    "card does",
+    "loan duration",
+    "crimes committed",
+    "per month",
+    "have transactions",
+    "transaction type",
+    "year 1995",
+    "opening date",
+    "average salary?",
+    "were issued",
+    "card with",
+    "north Moravia",
+    "that have",
+    "with statement",
+    "lowest average",
+    "largest loan",
+    "accounts were",
+    "female clients",
+    "were committed",
+    "accounts that",
+    "account that",
+    "loan id",
+    "with no",
+    "own credit",
+    "classic credit card",
+    "credit card",
+    "north bohemia",
+    "issuance after",
+    "number 1",
+    "choose statement",
+    "checking account",
+    "opened their",
+    "his/her account",
+    "in debt",
+    "with monthly",
+    "account id,",
+    "female account",
+    "cards were",
+    "highest average",
+    "credit cards?",
+    "male clients",
+    "south Moravia",
+    "approved amount",
+    "loan contract",
+    "credit cards",
+    "loan validity",
+    "running contract",
+    "have loan",
+    "finished paid",
+    "please list",
+    "their accounts",
+    "statement issuance",
+    "loan amount",
+    "cash withdrawal",
+    "from year",
+    "greater than",
+    "number of inhabitants",
+    "please provide",
+    "gold card",
+    "average salary",
+    "months, list",
+    "by account",
+    "all accounts",
+    "validity more",
+    "date before",
+    "monthly payment",
+    "male client",
+    "account holder",
+    "junior card",
+    "unemployment rate",
+    "accounts have",
+    "running ok",
+    "account with",
+    "gold credit card",
+    "client with",
+    "junior credit card",
+    "loan status",
+    "were opened",
+    "finished unpaid"
+  ],
+  "czech_english_mappings": {
+    "POPLATEK PO OBRATU": "after transaction",
+    "POPLATEK TYDNE": "weekly",
+    "POPLATEK MESICNE": "monthly",
+    "type = 'VYDAJ'": "withdraws",
+    "VYDAJ": "withdrawal",
+    "VYBER KARTOU": "card withdrawal",
+    "VYBER": "withdrawal"
+  },
+  "table_descriptions": {},
+  "aggregation_hints": {
+    "t2.account_id": [
+      "COUNT"
+    ],
+    "t1.account_id": [
+      "COUNT"
+    ],
+    "t2.district_id": [
+      "COUNT"
+    ],
+    "t1.client_id": [
+      "COUNT"
+    ],
+    "t2.client_id": [
+      "COUNT"
+    ],
+    "t3.account_id": [
+      "COUNT"
+    ],
+    "t3.amount": [
+      "SUM"
+    ],
+    "t4.amount": [
+      "AVG"
+    ],
+    "t1.card_id": [
+      "COUNT"
+    ],
+    "t1.a15": [
+      "AVG"
+    ],
+    "t2.amount": [
+      "AVG"
+    ]
+  },
+  "filter_patterns": {
+    "t1.a3": [
+      "east Bohemia",
+      "south Bohemia",
+      "north Bohemia",
+      "Prague"
+    ],
+    "t2.frequency": [
+      "POPLATEK PO OBRATU",
+      "POPLATEK TYDNE",
+      "POPLATEK MESICNE"
+    ],
+    "t3.a3": [
+      "Prague"
+    ],
+    "t1.gender": [
+      "F",
+      "M"
+    ],
+    "t2.a3": [
+      "north Bohemia",
+      "Prague",
+      "south Bohemia",
+      "east Bohemia"
+    ],
+    "client.gender": [
+      "F"
+    ],
+    "t2.type": [
+      "OWNER",
+      "DISPONENT",
+      "gold"
+    ],
+    "t1.frequency": [
+      "POPLATEK TYDNE",
+      "POPLATEK PO OBRATU",
+      "POPLATEK MESICNE"
+    ],
+    "t2.gender": [
+      "F"
+    ],
+    "t1.a2": [
+      "Sokolov",
+      "Litomerice",
+      "Decin",
+      "Tabor",
+      "Jesenik"
+    ],
+    "t3.issued": [
+      "1994-03-03"
+    ],
+    "t2.date": [
+      "1998-10-14",
+      "1994-08-25"
+    ],
+    "t1.issued": [
+      "1996-10-21"
+    ],
+    "t2.a2": [
+      "Jesenik",
+      "Prachatice",
+      "Pisek",
+      "Hl.m. Praha",
+      "Beroun"
+    ],
+    "t3.date": [
+      "1997-08-20",
+      "1998-12-27",
+      "1993-03-22"
+    ],
+    "t2.birth_date": [
+      "1976-01-29"
+    ],
+    "t1.date": [
+      "1996-01-03",
+      "1993-07-05"
+    ],
+    "loan.status": [
+      "A",
+      "C"
+    ],
+    "t1.status": [
+      "D"
+    ],
+    "account.frequency": [
+      "POPLATEK MESICNE"
+    ],
+    "t3.type": [
+      "VYDAJ",
+      "OWNER",
+      "junior"
+    ],
+    "t1.operation": [
+      "VYBER KARTOU"
+    ],
+    "t3.status": [
+      "C",
+      "D",
+      "A"
+    ],
+    "t1.type": [
+      "gold",
+      "classic",
+      "OWNER",
+      "junior"
+    ],
+    "t1.k_symbol": [
+      "SIPO"
+    ],
+    "t3.a2": [
+      "Pisek"
+    ],
+    "t4.operation": [
+      "VYBER KARTOU",
+      "VYBER"
+    ],
+    "t3.bank": [
+      "AB"
+    ],
+    "card.type": [
+      "gold"
+    ],
+    "t4.gender": [
+      "M"
+    ],
+    "trans.operation": [
+      "VYBER KARTOU"
+    ],
+    "district.a3": [
+      "east Bohemia",
+      "north Bohemia"
+    ],
+    "disp.type": [
+      "OWNER",
+      "DISPONENT"
+    ],
+    "t3.gender": [
+      "M"
+    ]
+  },
+  "metadata": {
+    "examples_processed": 106,
+    "evidence_patterns_found": 68,
+    "sql_patterns_found": 106
+  }
+}

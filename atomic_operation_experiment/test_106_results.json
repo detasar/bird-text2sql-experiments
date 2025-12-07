@@ -1,0 +1,862 @@
+{
+  "summary": {
+    "run_date": "2025-12-07T22:11:28.706636",
+    "total_examples": 106,
+    "correct": 79,
+    "accuracy": 0.7452830188679245,
+    "by_status": {
+      "correct": 79,
+      "incorrect": 27
+    }
+  },
+  "results": [
+    {
+      "idx": 0,
+      "question": "How many accounts who choose issuance after transaction are staying in East Bohemia region?",
+      "generated_sql": "SELECT COUNT(account.account_id) \nFROM account \nINNER JOIN district ON account.district_id = district.district_id \nWHERE district.A3 = 'east Bohemia' \nAND account.frequency = 'POPLATEK PO OBRATU'",
+      "ground_truth_sql": "SELECT COUNT(T2.account_id) FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id WHERE T1.A3 = 'east Bohemia' AND T2.frequency = 'POPLATEK PO OBRATU'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 1,
+      "question": "How many accounts who have region in Prague are eligible for loans?",
+      "generated_sql": "SELECT COUNT(account.account_id) \nFROM account \nINNER JOIN district ON account.district_id = district.district_id \nWHERE district.A3 = 'Prague'",
+      "ground_truth_sql": "SELECT COUNT(T1.account_id) FROM account AS T1 INNER JOIN loan AS T2 ON T1.account_id = T2.account_id INNER JOIN district AS T3 ON T1.district_id = T3.district_id WHERE T3.A3 = 'Prague'",
+      "is_correct": false,
+      "success": true
+    },
+    {
+      "idx": 2,
+      "question": "The average unemployment ratio of 1995 and 1996, which one has higher percentage?",
+      "generated_sql": "SELECT DISTINCT IIF(AVG(A13) > AVG(A12), '1996', '1995') FROM district",
+      "ground_truth_sql": "SELECT DISTINCT IIF(AVG(A13) > AVG(A12), '1996', '1995') FROM district",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 3,
+      "question": "List out the no. of districts that have female average salary is more than 6000 but less than 10000?",
+      "generated_sql": "SELECT COUNT(DISTINCT district.district_id)\nFROM client\nINNER JOIN district ON client.district_id = district.district_id\nWHERE client.gender = 'F' AND district.A11 > 6000 AND district.A11 < 10000",
+      "ground_truth_sql": "SELECT COUNT(DISTINCT T2.district_id)  FROM client AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T1.gender = 'F' AND T2.A11 BETWEEN 6000 AND 10000",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 4,
+      "question": "How many male customers who are living in North Bohemia have average salary greater than 8000?",
+      "generated_sql": "SELECT COUNT(client.client_id)\nFROM client\nINNER JOIN district ON client.district_id = district.district_id\nWHERE client.gender = 'M' AND district.A3 = 'north Bohemia' AND district.A11 > 8000",
+      "ground_truth_sql": "SELECT COUNT(T1.client_id) FROM client AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T1.gender = 'M' AND T2.A3 = 'north Bohemia' AND T2.A11 > 8000",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 5,
+      "question": "List out the account numbers of female clients who are oldest and has lowest average salary, calculate the gap between this lowest average salary with the highest average salary?",
+      "generated_sql": "SELECT T1.account_id, \n       (SELECT MAX(T2.A11) FROM district AS T2) - MIN(T2.A11) AS Gap\nFROM account AS T1\nINNER JOIN disp AS T3 ON T1.account_id = T3.account_id\nINNER JOIN client AS T4 ON T3.client_id = T4.client_id\nINNER JOIN district AS T2 ON T1.district_id = T2.district_id\nWHERE T4.gender = 'F' \n  AND T4.birth_date = (SELECT MIN(birth_date) FROM client WHERE gender = 'F')\nGROUP BY T1.account_id\nORDER BY T2.A11 ASC\nLIMIT 1",
+      "ground_truth_sql": "SELECT T1.account_id , ( SELECT MAX(A11) - MIN(A11) FROM district ) FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN disp AS T3 ON T1.account_id = T3.account_id INNER JOIN client AS T4 ON T3.client_id = T4.client_id WHERE T2.district_id = ( SELECT district_id FROM client WHERE gender = 'F' ORDER BY birth_date ASC LIMIT 1 ) ORDER BY T2.A11 DESC LIMIT 1",
+      "is_correct": false,
+      "success": true
+    },
+    {
+      "idx": 6,
+      "question": "List out the account numbers of clients who are youngest and have highest average salary?",
+      "generated_sql": "SELECT T1.account_id\nFROM account AS T1\nINNER JOIN disp AS T2 ON T1.account_id = T2.account_id\nINNER JOIN client AS T3 ON T2.client_id = T3.client_id\nINNER JOIN district AS T4 ON T1.district_id = T4.district_id\nWHERE T3.birth_date = (SELECT MIN(birth_date) FROM client)\nAND T4.A11 = (SELECT MAX(A11) FROM district)",
+      "ground_truth_sql": "SELECT T1.account_id  FROM account AS T1 INNER JOIN disp AS T2 ON T1.account_id = T2.account_id INNER JOIN client AS T3 ON T2.client_id = T3.client_id INNER JOIN district AS T4 on T4.district_id = T1.district_id WHERE T2.client_id = ( SELECT client_id FROM client ORDER BY birth_date DESC LIMIT 1) GROUP BY T4.A11, T1.account_id",
+      "is_correct": false,
+      "success": true
+    },
+    {
+      "idx": 7,
+      "question": "How many customers who choose statement of weekly issuance are Owner?",
+      "generated_sql": "SELECT COUNT(account.account_id) \nFROM account \nINNER JOIN disp ON account.account_id = disp.account_id \nWHERE disp.type = 'OWNER' AND account.frequency = 'POPLATEK TYDNE'",
+      "ground_truth_sql": "SELECT COUNT(T1.account_id) FROM account AS T1 INNER JOIN disp AS T2 ON T1.account_id = T2.account_id WHERE T2.type = 'OWNER' AND T1.frequency = 'POPLATEK TYDNE'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 8,
+      "question": "List out the id number of client who choose statement of issuance after transaction are Disponent?",
+      "generated_sql": "SELECT disp.client_id\nFROM account\nINNER JOIN disp ON account.account_id = disp.account_id\nWHERE account.frequency = 'POPLATEK PO OBRATU' AND disp.type = 'DISPONENT'",
+      "ground_truth_sql": "SELECT T2.client_id FROM account AS T1 INNER JOIN disp AS T2 ON T1.account_id = T2.account_id WHERE T1.frequency = 'POPLATEK PO OBRATU' AND T2.type = 'DISPONENT'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 9,
+      "question": "Among the accounts who have approved loan date in 1997, list out the accounts that have the lowest approved amount and choose weekly issuance statement.",
+      "generated_sql": "SELECT T2.account_id\nFROM loan AS T1\nINNER JOIN account AS T2 ON T1.account_id = T2.account_id\nWHERE STRFTIME('%Y', T1.date) = '1997' AND T2.frequency = 'POPLATEK TYDNE'\nORDER BY T1.amount ASC\nLIMIT 1",
+      "ground_truth_sql": "SELECT T2.account_id FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id WHERE STRFTIME('%Y', T1.date) = '1997' AND T2.frequency = 'POPLATEK TYDNE' ORDER BY T1.amount LIMIT 1",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 10,
+      "question": "Among the accounts who have loan validity more than 12 months, list out the accounts that have the highest approved amount and have account opening date in 1993.",
+      "generated_sql": "SELECT T1.account_id\nFROM loan AS T1\nINNER JOIN account AS T2 ON T1.account_id = T2.account_id\nWHERE T1.duration > 12 AND STRFTIME('%Y', T2.date) = '1993'\nAND T1.amount = (\n    SELECT MAX(amount)\n    FROM loan AS T3\n    INNER JOIN account AS T4 ON T3.account_id = T4.account_id\n    WHERE T3.duration > 12 AND STRFTIME('%Y', T4.date) = '1993'\n)",
+      "ground_truth_sql": "SELECT T1.account_id FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id WHERE STRFTIME('%Y', T2.date) = '1993' AND T1.duration > 12 ORDER BY T1.amount DESC LIMIT 1",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 11,
+      "question": "Among the account opened, how many female customers who were born before 1950 and stayed in Sokolov?",
+      "generated_sql": "SELECT COUNT(client.client_id)\nFROM district\nINNER JOIN client ON district.district_id = client.district_id\nWHERE client.gender = 'F' AND STRFTIME('%Y', client.birth_date) < '1950' AND district.A2 = 'Sokolov'",
+      "ground_truth_sql": "SELECT COUNT(T2.client_id) FROM district AS T1 INNER JOIN client AS T2 ON T1.district_id = T2.district_id WHERE T2.gender = 'F' AND STRFTIME('%Y', T2.birth_date) < '1950' AND T1.A2 = 'Sokolov'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 12,
+      "question": "List out the accounts who have the earliest trading date in 1995 ?",
+      "generated_sql": "SELECT account_id\nFROM account\nWHERE STRFTIME('%Y', date) = '1995'\nAND date = (\n    SELECT MIN(date)\n    FROM account\n    WHERE STRFTIME('%Y', date) = '1995'\n)",
+      "ground_truth_sql": "SELECT account_id FROM trans WHERE STRFTIME('%Y', date) = '1995' ORDER BY date ASC LIMIT 1",
+      "is_correct": false,
+      "success": true
+    },
+    {
+      "idx": 13,
+      "question": "State different accounts who have account opening date before 1997 and own an amount of money greater than 3000USD",
+      "generated_sql": "SELECT DISTINCT T2.account_id\nFROM trans AS T1\nINNER JOIN account AS T2 ON T1.account_id = T2.account_id\nWHERE STRFTIME('%Y', T2.date) < '1997' AND T1.amount > 3000",
+      "ground_truth_sql": "SELECT DISTINCT T2.account_id FROM trans AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id WHERE STRFTIME('%Y', T2.date) < '1997' AND T1.amount > 3000",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 14,
+      "question": "Which client issued his/her card in 1994/3/3, give his/her client id.",
+      "generated_sql": "SELECT client.client_id\nFROM client\nINNER JOIN disp ON client.client_id = disp.client_id\nINNER JOIN card ON disp.disp_id = card.disp_id\nWHERE card.issued = '1994-03-03'",
+      "ground_truth_sql": "SELECT T2.client_id FROM client AS T1 INNER JOIN disp AS T2 ON T1.client_id = T2.client_id INNER JOIN card AS T3 ON T2.disp_id = T3.disp_id WHERE T3.issued = '1994-03-03'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 15,
+      "question": "The transaction of 840 USD happened in 1998/10/14, when was this account opened?",
+      "generated_sql": "SELECT T1.date FROM account AS T1 INNER JOIN trans AS T2 ON T1.account_id = T2.account_id WHERE T2.amount = 840 AND T2.date = '1998-10-14'",
+      "ground_truth_sql": "SELECT T1.date FROM account AS T1 INNER JOIN trans AS T2 ON T1.account_id = T2.account_id WHERE T2.amount = 840 AND T2.date = '1998-10-14'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 16,
+      "question": "There was a loan approved in 1994/8/25, where was that account opened, give the district Id of the branch.",
+      "generated_sql": "SELECT account.district_id\nFROM account\nINNER JOIN loan ON account.account_id = loan.account_id\nWHERE loan.date = '1994-08-25'",
+      "ground_truth_sql": "SELECT T1.district_id FROM account AS T1 INNER JOIN loan AS T2 ON T1.account_id = T2.account_id WHERE T2.date = '1994-08-25'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 17,
+      "question": "What is the biggest amount of transaction that the client whose card was opened in 1996/10/21 made?",
+      "generated_sql": "SELECT T4.amount \nFROM card AS T1 \nJOIN disp AS T2 ON T1.disp_id = T2.disp_id \nJOIN account AS T3 ON T2.account_id = T3.account_id \nJOIN trans AS T4 ON T3.account_id = T4.account_id \nWHERE T1.issued = '1996-10-21' \nORDER BY T4.amount DESC \nLIMIT 1",
+      "ground_truth_sql": "SELECT T4.amount FROM card AS T1 JOIN disp AS T2 ON T1.disp_id = T2.disp_id JOIN account AS T3 on T2.account_id = T3.account_id JOIN trans AS T4 on T3.account_id = T4.account_id WHERE T1.issued = '1996-10-21' ORDER BY T4.amount DESC LIMIT 1",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 18,
+      "question": "What is the gender of the oldest client who opened his/her account in the highest average salary branch?",
+      "generated_sql": "SELECT T2.gender\nFROM district AS T1\nINNER JOIN client AS T2 ON T1.district_id = T2.district_id\nORDER BY T1.A11 DESC, T2.birth_date ASC\nLIMIT 1",
+      "ground_truth_sql": "SELECT T2.gender FROM district AS T1 INNER JOIN client AS T2 ON T1.district_id = T2.district_id ORDER BY T1.A11 DESC, T2.birth_date ASC LIMIT 1",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 19,
+      "question": "For the client who applied the biggest loan, what was his/her first amount of transaction after opened the account?",
+      "generated_sql": "SELECT T3.amount\nFROM loan AS T1\nINNER JOIN account AS T2 ON T1.account_id = T2.account_id\nINNER JOIN trans AS T3 ON T2.account_id = T3.account_id\nWHERE T1.amount = (SELECT MAX(amount) FROM loan)\nORDER BY T3.date ASC\nLIMIT 1",
+      "ground_truth_sql": "SELECT T3.amount FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id INNER JOIN trans AS T3 ON T2.account_id = T3.account_id ORDER BY T1.amount DESC, T3.date ASC LIMIT 1",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 20,
+      "question": "How many clients opened their accounts in Jesenik branch were women?",
+      "generated_sql": "SELECT COUNT(T1.client_id) \nFROM client AS T1 \nINNER JOIN district AS T2 ON T1.district_id = T2.district_id \nWHERE T1.gender = 'F' AND T2.A2 = 'Jesenik'",
+      "ground_truth_sql": "SELECT COUNT(T1.client_id) FROM client AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T1.gender = 'F' AND T2.A2 = 'Jesenik'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 21,
+      "question": "What is the disposition id of the client who made 5100 USD transaction in 1998/9/2?",
+      "generated_sql": "SELECT T1.disp_id \nFROM disp AS T1 \nINNER JOIN account AS T2 ON T1.account_id = T2.account_id \nINNER JOIN trans AS T3 ON T2.account_id = T3.account_id \nWHERE T3.date = '1998-09-02' AND T3.amount = 5100",
+      "ground_truth_sql": "SELECT T1.disp_id FROM disp AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id INNER JOIN trans AS T3 ON T2.account_id = T3.account_id WHERE T3.date='1997-08-20' AND T3.amount = 5100",
+      "is_correct": false,
+      "success": true
+    },
+    {
+      "idx": 22,
+      "question": "How many accounts were opened in Litomerice in 1996?",
+      "generated_sql": "SELECT COUNT(account.account_id) \nFROM district \nINNER JOIN account ON district.district_id = account.district_id \nWHERE STRFTIME('%Y', account.date) = '1996' AND district.A2 = 'Litomerice'",
+      "ground_truth_sql": "SELECT COUNT(T2.account_id) FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id WHERE STRFTIME('%Y', T2.date) = '1996' AND T1.A2 = 'Litomerice'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 23,
+      "question": "For the female client who was born in 1976/1/29, which district did she opened her account?",
+      "generated_sql": "SELECT T4.A2 \nFROM client AS T1 \nINNER JOIN disp AS T2 ON T1.client_id = T2.client_id \nINNER JOIN account AS T3 ON T2.account_id = T3.account_id \nINNER JOIN district AS T4 ON T3.district_id = T4.district_id \nWHERE T1.birth_date = '1976-01-29' AND T1.gender = 'F'",
+      "ground_truth_sql": "SELECT T1.A2 FROM district AS T1 INNER JOIN client AS T2 ON T1.district_id = T2.district_id WHERE T2.birth_date = '1976-01-29' AND T2.gender = 'F'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 24,
+      "question": "For the client who applied 98832 USD loan in 1996/1/3, when was his/her birthday?",
+      "generated_sql": "SELECT T4.birth_date\nFROM loan AS T1\nINNER JOIN account AS T2 ON T1.account_id = T2.account_id\nINNER JOIN disp AS T3 ON T2.account_id = T3.account_id\nINNER JOIN client AS T4 ON T3.client_id = T4.client_id\nWHERE T1.date = '1996-01-03' AND T1.amount = 98832",
+      "ground_truth_sql": "SELECT T4.birth_date FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id INNER JOIN disp AS T3 ON T2.account_id = T3.account_id INNER JOIN client AS T4 ON T3.client_id = T4.client_id WHERE T1.date = '1996-01-03' AND T1.amount = 98832",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 25,
+      "question": "For the first client who opened his/her account in Prague, what is his/her account ID?",
+      "generated_sql": "SELECT T1.account_id\nFROM account AS T1\nINNER JOIN district AS T2 ON T1.district_id = T2.district_id\nWHERE T2.A3 = 'Prague'\nORDER BY T1.date ASC\nLIMIT 1",
+      "ground_truth_sql": "SELECT T1.account_id FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T2.A3 = 'Prague' ORDER BY T1.date ASC LIMIT 1",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 26,
+      "question": "For the branch which located in the south Bohemia with biggest number of inhabitants, what is the percentage of the male clients?",
+      "generated_sql": "SELECT CAST(SUM(client.gender = 'M') AS REAL) * 100 / COUNT(client.client_id) \nFROM client \nINNER JOIN district ON client.district_id = district.district_id \nWHERE district.A3 = 'south Bohemia' \nGROUP BY district.A4 \nORDER BY district.A4 DESC \nLIMIT 1",
+      "ground_truth_sql": "SELECT CAST(SUM(T1.gender = 'M') AS REAL) * 100 / COUNT(T1.client_id) FROM client AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T2.A3 = 'south Bohemia' GROUP BY T2.A4 ORDER BY T2.A4 DESC LIMIT 1",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 27,
+      "question": "For the client whose loan was approved first in 1993/7/5, what is the increase rate of his/her account balance from 1993/3/22 to 1998/12/27?",
+      "generated_sql": "SELECT CAST((SUM(CASE WHEN T3.date = '1998-12-27' THEN T3.balance ELSE 0 END) - SUM(CASE WHEN T3.date = '1993-03-22' THEN T3.balance ELSE 0 END)) AS REAL) * 100 / SUM(CASE WHEN T3.date = '1993-03-22' THEN T3.balance ELSE 0 END) AS increase_rate_of_account_balance\nFROM loan AS T1\nINNER JOIN account AS T2 ON T1.account_id = T2.account_id\nINNER JOIN trans AS T3 ON T3.account_id = T2.account_id\nWHERE T1.date = '1993-07-05'\nORDER BY T1.date ASC\nLIMIT 1",
+      "ground_truth_sql": "SELECT CAST((SUM(IIF(T3.date = '1998-12-27', T3.balance, 0)) - SUM(IIF(T3.date = '1993-03-22', T3.balance, 0))) AS REAL) * 100 / SUM(IIF(T3.date = '1993-03-22', T3.balance, 0)) FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id INNER JOIN trans AS T3 ON T3.account_id = T2.account_id WHERE T1.date = '1993-07-05'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 28,
+      "question": "What is the percentage of loan amount that has been fully paid with no issue.",
+      "generated_sql": "SELECT (CAST(SUM(CASE WHEN status = 'A' THEN amount ELSE 0 END) AS REAL) * 100) / SUM(amount) AS percentage_fully_paid FROM loan",
+      "ground_truth_sql": "SELECT (CAST(SUM(CASE WHEN status = 'A' THEN amount ELSE 0 END) AS REAL) * 100) / SUM(amount) FROM loan",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 29,
+      "question": "For loan amount less than USD100,000, what is the percentage of accounts that is still running with no issue.",
+      "generated_sql": "SELECT CAST(SUM(CASE WHEN status = 'C' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(account_id) AS percentage_of_accounts_running_ok\nFROM loan\nWHERE amount < 100000",
+      "ground_truth_sql": "SELECT CAST(SUM(status = 'C') AS REAL) * 100 / COUNT(account_id) FROM loan WHERE amount < 100000",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 30,
+      "question": "For accounts in 1993 with statement issued after transaction, list the account ID, district name and district region.",
+      "generated_sql": "SELECT DISTINCT account.account_id, district.A2, district.A3\nFROM account\nINNER JOIN district ON account.district_id = district.district_id\nINNER JOIN trans ON account.account_id = trans.account_id\nWHERE account.frequency = 'POPLATEK PO OBRATU' \nAND STRFTIME('%Y', account.date) = '1993'\nAND trans.date < account.date",
+      "ground_truth_sql": "SELECT T1.account_id, T2.A2, T2.A3 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T1.frequency = 'POPLATEK PO OBRATU' AND STRFTIME('%Y', T1.date)= '1993'",
+      "is_correct": false,
+      "success": true
+    },
+    {
+      "idx": 31,
+      "question": "From Year 1995 to 2000, who are the accounts holders from 'east Bohemia'. State the account ID the frequency of statement issuance.",
+      "generated_sql": "SELECT client.client_id, account.account_id, account.frequency, COUNT(trans.trans_id) AS statement_count\nFROM account\nINNER JOIN district ON account.district_id = district.district_id\nINNER JOIN disp ON account.account_id = disp.account_id\nINNER JOIN client ON disp.client_id = client.client_id\nINNER JOIN trans ON account.account_id = trans.account_id\nWHERE district.A3 = 'east Bohemia'\n  AND STRFTIME('%Y', account.date) BETWEEN '1995' AND '2000'\n  AND trans.k_symbol = 'SLUZBY'\nGROUP BY client.client_id, account.account_id, account.frequency",
+      "ground_truth_sql": "SELECT T1.account_id, T1.frequency FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T2.A3 = 'east Bohemia' AND STRFTIME('%Y', T1.date) BETWEEN '1995' AND '2000'",
+      "is_correct": false,
+      "success": true
+    },
+    {
+      "idx": 32,
+      "question": "List account ID and account opening date for accounts from 'Prachatice'.",
+      "generated_sql": "SELECT account.account_id, account.date\nFROM account\nINNER JOIN district ON account.district_id = district.district_id\nWHERE district.A2 = 'Prachatice'",
+      "ground_truth_sql": "SELECT T1.account_id, T1.date FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T2.A2 = 'Prachatice'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 33,
+      "question": "State the district and region for loan ID '4990'.",
+      "generated_sql": "SELECT T2.A2, T2.A3\nFROM account AS T1\nINNER JOIN district AS T2 ON T1.district_id = T2.district_id\nINNER JOIN loan AS T3 ON T1.account_id = T3.account_id\nWHERE T3.loan_id = 4990",
+      "ground_truth_sql": "SELECT T2.A2, T2.A3 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN loan AS T3 ON T1.account_id = T3.account_id WHERE T3.loan_id = 4990",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 34,
+      "question": "Provide the account ID, district and region for loan amount greater than USD300,000.",
+      "generated_sql": "SELECT T1.account_id, T2.A2, T2.A3 \nFROM account AS T1 \nINNER JOIN district AS T2 ON T1.district_id = T2.district_id \nINNER JOIN loan AS T3 ON T1.account_id = T3.account_id \nWHERE T3.amount > 300000",
+      "ground_truth_sql": "SELECT T1.account_id, T2.A2, T2.A3 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN loan AS T3 ON T1.account_id = T3.account_id WHERE T3.amount > 300000",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 35,
+      "question": "List the loan ID, district and average salary for loan with duration of 60 months.",
+      "generated_sql": "SELECT loan.loan_id, district.A3 AS district, district.A11 AS average_salary\nFROM loan\nINNER JOIN account ON loan.account_id = account.account_id\nINNER JOIN district ON account.district_id = district.district_id\nWHERE loan.duration = 60",
+      "ground_truth_sql": "SELECT T3.loan_id, T2.A2, T2.A11 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN loan AS T3 ON T1.account_id = T3.account_id WHERE T3.duration = 60",
+      "is_correct": false,
+      "success": true
+    },
+    {
+      "idx": 36,
+      "question": "For loans contracts which are still running where client are in debt, list the district of the and the state the percentage unemployment rate increment from year 1995 to 1996.",
+      "generated_sql": "SELECT T3.A3 AS district, T3.A4 AS state, ((T3.A13 - T3.A12) / T3.A12) * 100 AS percentage_increment\nFROM loan AS T1\nINNER JOIN account AS T2 ON T1.account_id = T2.account_id\nINNER JOIN district AS T3 ON T2.district_id = T3.district_id\nWHERE T1.status = 'D'",
+      "ground_truth_sql": "SELECT CAST((T3.A13 - T3.A12) AS REAL) * 100 / T3.A12 FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id INNER JOIN district AS T3 ON T2.district_id = T3.district_id WHERE T1.status = 'D'",
+      "is_correct": false,
+      "success": true
+    },
+    {
+      "idx": 37,
+      "question": "Calculate the percentage of account from 'Decin' district for all accounts are opened in 1993.",
+      "generated_sql": "SELECT CAST(SUM(district.A2 = 'Decin') AS REAL) * 100 / COUNT(account.account_id) AS percentage_decin_1993\nFROM district\nINNER JOIN account ON district.district_id = account.district_id\nWHERE STRFTIME('%Y', account.date) = '1993'",
+      "ground_truth_sql": "SELECT CAST(SUM(T1.A2 = 'Decin') AS REAL) * 100 / COUNT(account_id) FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id WHERE STRFTIME('%Y', T2.date) = '1993'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 38,
+      "question": "List the account IDs with monthly issuance of statements.",
+      "generated_sql": "SELECT DISTINCT account_id \nFROM account \nWHERE frequency = 'POPLATEK MESICNE'",
+      "ground_truth_sql": "SELECT account_id FROM account WHERE Frequency = 'POPLATEK MESICNE'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 39,
+      "question": "List the top nine districts, by descending order, from the highest to the lowest, the number of female account holders.",
+      "generated_sql": "SELECT district.A2, COUNT(client.client_id) AS female_count\nFROM client\nINNER JOIN district ON client.district_id = district.district_id\nWHERE client.gender = 'F'\nGROUP BY district.district_id, district.A2\nORDER BY female_count DESC\nLIMIT 9",
+      "ground_truth_sql": "SELECT T2.A2, COUNT(T1.client_id) FROM client AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T1.gender = 'F' GROUP BY T2.district_id, T2.A2 ORDER BY COUNT(T1.client_id) DESC LIMIT 9",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 40,
+      "question": "Which are the top ten withdrawals (non-credit card) by district names for the month of January 1996?",
+      "generated_sql": "SELECT district.A2, trans.amount\nFROM trans\nINNER JOIN account ON trans.account_id = account.account_id\nINNER JOIN district ON account.district_id = district.district_id\nWHERE trans.type = 'VYDAJ' AND trans.date LIKE '1996-01%'\nORDER BY trans.amount DESC\nLIMIT 10",
+      "ground_truth_sql": "SELECT DISTINCT T1.A2 FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id INNER JOIN trans AS T3 ON T2.account_id = T3.account_id WHERE T3.type = 'VYDAJ' AND T3.date LIKE '1996-01%' ORDER BY A2 ASC LIMIT 10",
+      "is_correct": false,
+      "success": true
+    },
+    {
+      "idx": 41,
+      "question": "How many of the account holders in South Bohemia still do not own credit cards?",
+      "generated_sql": "SELECT COUNT(DISTINCT account.account_id) \nFROM account \nINNER JOIN district ON account.district_id = district.district_id \nINNER JOIN disp ON account.account_id = disp.account_id \nLEFT JOIN card ON disp.disp_id = card.disp_id \nWHERE district.A3 = 'south Bohemia' AND card.card_id IS NULL",
+      "ground_truth_sql": "SELECT COUNT(T3.account_id) FROM district AS T1 INNER JOIN client AS T2 ON T1.district_id = T2.district_id INNER JOIN disp AS T3 ON T2.client_id = T3.client_id WHERE T1.A3 = 'south Bohemia' AND T3.type != 'OWNER'",
+      "is_correct": false,
+      "success": true
+    },
+    {
+      "idx": 42,
+      "question": "Which district has highest active loan?",
+      "generated_sql": "SELECT T2.A3 \nFROM account AS T1 \nINNER JOIN district AS T2 ON T1.district_id = T2.district_id \nINNER JOIN loan AS T3 ON T1.account_id = T3.account_id \nWHERE T3.status IN ('C', 'D') \nGROUP BY T2.A3 \nORDER BY SUM(T3.amount) DESC \nLIMIT 1",
+      "ground_truth_sql": "SELECT T2.A3 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN loan AS T3 ON T1.account_id = T3.account_id WHERE T3.status IN ('C', 'D') GROUP BY T2.A3 ORDER BY SUM(T3.amount) DESC LIMIT 1",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 43,
+      "question": "What is the average loan amount by male borrowers?",
+      "generated_sql": "SELECT AVG(T4.amount) \nFROM client AS T1 \nINNER JOIN disp AS T2 ON T1.client_id = T2.client_id \nINNER JOIN account AS T3 ON T2.account_id = T3.account_id \nINNER JOIN loan AS T4 ON T3.account_id = T4.account_id \nWHERE T1.gender = 'M'",
+      "ground_truth_sql": "SELECT AVG(T4.amount) FROM client AS T1 INNER JOIN disp AS T2 ON T1.client_id = T2.client_id INNER JOIN account AS T3 ON T2.account_id = T3.account_id INNER JOIN loan AS T4 ON T3.account_id = T4.account_id WHERE T1.gender = 'M'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 44,
+      "question": "In 1996, which districts have the highest unemployment rate? List their branch location and district name.",
+      "generated_sql": "SELECT district.A3 AS branch_location, district.A2 AS district_name\nFROM district\nWHERE district.A13 = (\n    SELECT MAX(A13) FROM district\n)",
+      "ground_truth_sql": "SELECT district_id, A2 FROM district ORDER BY A13 DESC LIMIT 1",
+      "is_correct": false,
+      "success": true
+    },
+    {
+      "idx": 45,
+      "question": "In the branch where the largest number of crimes were committed in 1996, how many accounts were opened?",
+      "generated_sql": "SELECT COUNT(account.account_id) \nFROM account \nINNER JOIN district ON account.district_id = district.district_id \nWHERE district.A16 = (\n    SELECT MAX(d.A16) \n    FROM district d\n)",
+      "ground_truth_sql": "SELECT COUNT(T2.account_id) FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id GROUP BY T1.A16 ORDER BY T1.A16 DESC LIMIT 1",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 46,
+      "question": "After making a credit card withdrawal, how many account/s with monthly issuance has a negative balance?",
+      "generated_sql": "SELECT COUNT(DISTINCT account.account_id) \nFROM account\nINNER JOIN trans ON account.account_id = trans.account_id\nWHERE account.frequency = 'POPLATEK MESICNE' \nAND trans.balance < 0",
+      "ground_truth_sql": "SELECT COUNT(T1.account_id) FROM trans AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id WHERE T1.balance < 0 AND T1.operation = 'VYBER KARTOU' AND T2.frequency = 'POPLATEK MESICNE'",
+      "is_correct": false,
+      "success": true
+    },
+    {
+      "idx": 47,
+      "question": "Between 1/1/1995 and 12/31/1997, how many loans in the amount of at least 250,000 per account that chose monthly statement issuance were approved?",
+      "generated_sql": "SELECT COUNT(*)\nFROM loan\nINNER JOIN account ON loan.account_id = account.account_id\nWHERE loan.date BETWEEN '1995-01-01' AND '1997-12-31'\n  AND loan.amount >= 250000\n  AND account.frequency = 'POPLATEK MESICNE'\n  AND loan.status = 'B'",
+      "ground_truth_sql": "SELECT COUNT(T1.account_id) FROM account AS T1 INNER JOIN loan AS T2 ON T1.account_id = T2.account_id WHERE T2.date BETWEEN '1995-01-01' AND '1997-12-31' AND T1.frequency = 'POPLATEK MESICNE' AND T2.amount >= 250000",
+      "is_correct": false,
+      "success": true
+    },
+    {
+      "idx": 48,
+      "question": "How many accounts have running contracts in Branch location 1?",
+      "generated_sql": "SELECT COUNT(account.account_id) \nFROM account \nINNER JOIN district ON account.district_id = district.district_id \nINNER JOIN loan ON account.account_id = loan.account_id \nWHERE district.A7 = '1' AND (loan.status = 'C' OR loan.status = 'D')",
+      "ground_truth_sql": "SELECT COUNT(T1.account_id) FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN loan AS T3 ON T1.account_id = T3.account_id WHERE T1.district_id = 1 AND (T3.status = 'C' OR T3.status = 'D')",
+      "is_correct": false,
+      "success": true
+    },
+    {
+      "idx": 49,
+      "question": "In the branch where the second-highest number of crimes were committed in 1995 occurred, how many male clients are there?",
+      "generated_sql": "SELECT COUNT(client.client_id) \nFROM client \nINNER JOIN district ON client.district_id = district.district_id \nWHERE client.gender = 'M' \nAND district.A15 = (\n    SELECT A15 \n    FROM district \n    WHERE A15 IS NOT NULL \n    ORDER BY A15 DESC \n    LIMIT 1 OFFSET 1\n)",
+      "ground_truth_sql": "SELECT COUNT(T1.client_id) FROM client AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T1.gender = 'M' AND T2.A15 = (SELECT T3.A15 FROM district AS T3 ORDER BY T3.A15 DESC LIMIT 1, 1)",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 50,
+      "question": "How many high-level credit cards have \"OWNER\" type of disposition?",
+      "generated_sql": "SELECT COUNT(T1.card_id) \nFROM card AS T1 \nINNER JOIN disp AS T2 ON T1.disp_id = T2.disp_id \nWHERE T1.type = 'gold' AND T2.type = 'OWNER'",
+      "ground_truth_sql": "SELECT COUNT(T1.card_id) FROM card AS T1 INNER JOIN disp AS T2 ON T1.disp_id = T2.disp_id WHERE T1.type = 'gold' AND T2.type = 'OWNER'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 51,
+      "question": "How many accounts are there in the district of \"Pisek\"?",
+      "generated_sql": "SELECT COUNT(account.account_id) \nFROM account \nINNER JOIN district ON account.district_id = district.district_id \nWHERE district.A2 = 'Pisek'",
+      "ground_truth_sql": "SELECT COUNT(T1.account_id) FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T2.A2 = 'Pisek'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 52,
+      "question": "Which districts have transactions greater than USS$10,000 in 1997?",
+      "generated_sql": "SELECT DISTINCT T2.district_id\nFROM account AS T1\nINNER JOIN district AS T2 ON T1.district_id = T2.district_id\nINNER JOIN trans AS T3 ON T1.account_id = T3.account_id\nWHERE STRFTIME('%Y', T3.date) = '1997'\nGROUP BY T2.district_id\nHAVING SUM(T3.amount) > 10000",
+      "ground_truth_sql": "SELECT T1.district_id FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN trans AS T3 ON T1.account_id = T3.account_id WHERE STRFTIME('%Y', T3.date) = '1997' GROUP BY T1.district_id HAVING SUM(T3.amount) > 10000",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 53,
+      "question": "Which accounts placed orders for household payment in Pisek?",
+      "generated_sql": "SELECT DISTINCT account.account_id\nFROM account\nINNER JOIN district ON account.district_id = district.district_id\nINNER JOIN \"order\" ON account.account_id = \"order\".account_id\nWHERE \"order\".k_symbol = 'SIPO' AND district.A2 = 'Pisek'",
+      "ground_truth_sql": "SELECT DISTINCT T2.account_id FROM trans AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id INNER JOIN district AS T3 ON T2.district_id = T3.district_id WHERE T1.k_symbol = 'SIPO' AND T3.A2 = 'Pisek'",
+      "is_correct": false,
+      "success": true
+    },
+    {
+      "idx": 54,
+      "question": "What are the accounts that have gold credit cards?",
+      "generated_sql": "SELECT DISTINCT account.account_id\nFROM account\nINNER JOIN disp ON account.account_id = disp.account_id\nINNER JOIN card ON card.disp_id = disp.disp_id\nWHERE card.type = 'gold'",
+      "ground_truth_sql": "SELECT T2.account_id FROM disp AS T2  INNER JOIN card AS T1 ON T1.disp_id = T2.disp_id  WHERE T1.type = 'gold'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 55,
+      "question": "How much is the average amount in credit card made by account holders in a month, in year 2021?",
+      "generated_sql": "SELECT STRFTIME('%m', T4.date) AS month, AVG(T4.amount) AS average_amount\nFROM card AS T1\nINNER JOIN disp AS T2 ON T1.disp_id = T2.disp_id\nINNER JOIN account AS T3 ON T2.account_id = T3.account_id\nINNER JOIN trans AS T4 ON T3.account_id = T4.account_id\nWHERE STRFTIME('%Y', T4.date) = '2021' AND T4.operation = 'VYBER KARTOU'\nGROUP BY STRFTIME('%m', T4.date)",
+      "ground_truth_sql": "SELECT AVG(T4.amount) FROM card AS T1 INNER JOIN disp AS T2 ON T1.disp_id = T2.disp_id INNER JOIN account AS T3 ON T2.account_id = T3.account_id INNER JOIN trans AS T4 ON T3.account_id = T4.account_id WHERE STRFTIME('%Y', T4.date) = '1998' AND T4.operation = 'VYBER KARTOU'",
+      "is_correct": false,
+      "success": true
+    },
+    {
+      "idx": 56,
+      "question": "Who are the account holder identification numbers whose who have transactions on the credit card with the amount is less than the average, in 1998?",
+      "generated_sql": "SELECT DISTINCT disp.client_id\nFROM trans\nINNER JOIN account ON trans.account_id = account.account_id\nINNER JOIN disp ON account.account_id = disp.account_id\nWHERE STRFTIME('%Y', trans.date) = '1998'\n  AND trans.operation = 'VYBER KARTOU'\n  AND trans.amount < (\n    SELECT AVG(amount)\n    FROM trans\n    WHERE STRFTIME('%Y', date) = '1998'\n      AND operation = 'VYBER KARTOU'\n  )",
+      "ground_truth_sql": "SELECT T1.account_id FROM trans AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id WHERE STRFTIME('%Y', T1.date) = '1998' AND T1.operation = 'VYBER KARTOU' AND T1.amount < (SELECT AVG(amount) FROM trans WHERE STRFTIME('%Y', date) = '1998')",
+      "is_correct": false,
+      "success": true
+    },
+    {
+      "idx": 57,
+      "question": "Who are the female account holders who own credit cards and also have loans?",
+      "generated_sql": "SELECT DISTINCT client.client_id\nFROM client\nINNER JOIN disp ON client.client_id = disp.client_id\nINNER JOIN account ON disp.account_id = account.account_id\nINNER JOIN loan ON account.account_id = loan.account_id\nINNER JOIN card ON disp.disp_id = card.disp_id\nWHERE client.gender = 'F'",
+      "ground_truth_sql": "SELECT T1.client_id FROM client AS T1 INNER JOIN disp AS T2 ON T1.client_id = T2.client_id INNER JOIN account AS T5 ON T2.account_id = T5.account_id INNER JOIN loan AS T3 ON T5.account_id = T3.account_id INNER JOIN card AS T4 ON T2.disp_id = T4.disp_id WHERE T1.gender = 'F'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 58,
+      "question": "How many female clients' accounts are in the region of South Bohemia?",
+      "generated_sql": "SELECT COUNT(account.account_id) \nFROM account\nINNER JOIN disp ON account.account_id = disp.account_id\nINNER JOIN client ON disp.client_id = client.client_id\nINNER JOIN district ON client.district_id = district.district_id\nWHERE client.gender = 'F' AND district.A3 = 'south Bohemia'",
+      "ground_truth_sql": "SELECT COUNT(T1.client_id) FROM client AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T1.gender = 'F' AND T2.A3 = 'south Bohemia'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 59,
+      "question": "Please list the accounts whose district is Tabor that are eligible for loans.",
+      "generated_sql": "SELECT T2.account_id \nFROM district AS T1 \nINNER JOIN account AS T2 ON T1.district_id = T2.district_id \nINNER JOIN disp AS T3 ON T2.account_id = T3.account_id \nWHERE T3.type = 'OWNER' AND T1.A2 = 'Tabor'",
+      "ground_truth_sql": "SELECT T2.account_id FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id INNER JOIN disp AS T3 ON T2.account_id = T3.account_id WHERE T3.type = 'OWNER' AND T1.A2 = 'Tabor'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 60,
+      "question": "Please list the account types that are not eligible for loans, and the average income of residents in the district where the account is located exceeds $8000 but is no more than $9000.",
+      "generated_sql": "SELECT DISTINCT disp.type\nFROM district\nINNER JOIN account ON district.district_id = account.district_id\nINNER JOIN disp ON account.account_id = disp.account_id\nWHERE disp.type != 'OWNER' AND district.A11 BETWEEN 8000 AND 9000",
+      "ground_truth_sql": "SELECT T3.type FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id INNER JOIN disp AS T3 ON T2.account_id = T3.account_id WHERE T3.type != 'OWNER' AND T1.A11 BETWEEN 8000 AND 9000",
+      "is_correct": false,
+      "success": true
+    },
+    {
+      "idx": 61,
+      "question": "How many accounts in North Bohemia has made a transaction with the partner's bank being AB?",
+      "generated_sql": "SELECT COUNT(DISTINCT account.account_id) \nFROM account\nINNER JOIN district ON account.district_id = district.district_id\nINNER JOIN trans ON account.account_id = trans.account_id\nWHERE district.A3 = 'north Bohemia' AND trans.bank = 'AB'",
+      "ground_truth_sql": "SELECT COUNT(T2.account_id) FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id INNER JOIN trans AS T3 ON T2.account_id = T3.account_id WHERE T3.bank = 'AB' AND T1.A3 = 'north Bohemia'",
+      "is_correct": false,
+      "success": true
+    },
+    {
+      "idx": 62,
+      "question": "Please list the name of the districts with accounts that made withdrawal transactions.",
+      "generated_sql": "SELECT DISTINCT T1.A2 \nFROM district AS T1 \nINNER JOIN account AS T2 ON T1.district_id = T2.district_id \nINNER JOIN trans AS T3 ON T2.account_id = T3.account_id \nWHERE T3.type = 'VYDAJ'",
+      "ground_truth_sql": "SELECT DISTINCT T1.A2 FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id INNER JOIN trans AS T3 ON T2.account_id = T3.account_id WHERE T3.type = 'VYDAJ'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 63,
+      "question": "What is the average number of crimes committed in 1995 in regions where the number exceeds 4000 and the region has accounts that are opened starting from the year 1997?",
+      "generated_sql": "SELECT AVG(district.A15) \nFROM district \nINNER JOIN account ON district.district_id = account.district_id \nWHERE district.A15 > 4000 \nAND STRFTIME('%Y', account.date) >= '1997'",
+      "ground_truth_sql": "SELECT AVG(T1.A15) FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id WHERE STRFTIME('%Y', T2.date) >= '1997' AND T1.A15 > 4000",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 64,
+      "question": "How many 'classic' cards are eligible for loan?",
+      "generated_sql": "SELECT COUNT(card.card_id) \nFROM card \nINNER JOIN disp ON card.disp_id = disp.disp_id \nWHERE card.type = 'classic' AND disp.type = 'OWNER'",
+      "ground_truth_sql": "SELECT COUNT(T1.card_id) FROM card AS T1 INNER JOIN disp AS T2 ON T1.disp_id = T2.disp_id WHERE T1.type = 'classic' AND T2.type = 'OWNER'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 65,
+      "question": "How many male clients in 'Hl.m. Praha' district?",
+      "generated_sql": "SELECT COUNT(client.client_id)\nFROM client\nINNER JOIN district ON client.district_id = district.district_id\nWHERE client.gender = 'M' AND district.A2 = 'Hl.m. Praha'",
+      "ground_truth_sql": "SELECT COUNT(T1.client_id) FROM client AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T1.gender = 'M' AND T2.A2 = 'Hl.m. Praha'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 66,
+      "question": "How many percent of 'Gold' cards were issued prior to 1998?",
+      "generated_sql": "SELECT CAST(SUM(type = 'gold' AND STRFTIME('%Y', issued) < '1998') AS REAL) * 100 / COUNT(card_id) FROM card",
+      "ground_truth_sql": "SELECT CAST(SUM(type = 'gold' AND STRFTIME('%Y', issued) < '1998') AS REAL) * 100 / COUNT(card_id) FROM card",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 67,
+      "question": "Who is the owner of the account with the largest loan amount?",
+      "generated_sql": "SELECT client.client_id \nFROM disp \nINNER JOIN account ON disp.account_id = account.account_id \nINNER JOIN loan ON account.account_id = loan.account_id \nINNER JOIN client ON disp.client_id = client.client_id \nWHERE disp.type = 'OWNER' \nORDER BY loan.amount DESC \nLIMIT 1",
+      "ground_truth_sql": "SELECT T1.client_id FROM disp AS T1 INNER JOIN account AS T3 ON T1.account_id = T3.account_id INNER JOIN loan AS T2 ON T3.account_id = T2.account_id WHERE T1.type = 'OWNER' ORDER BY T2.amount DESC LIMIT 1",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 68,
+      "question": "What is the number of committed crimes in 1995 in the district of the account with the id 532?",
+      "generated_sql": "SELECT district.A15\nFROM account\nINNER JOIN district ON account.district_id = district.district_id\nWHERE account.account_id = 532",
+      "ground_truth_sql": "SELECT T1.A15 FROM district AS T1 INNER JOIN `account` AS T2 ON T1.district_id = T2.district_id WHERE T2.account_id = 532",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 69,
+      "question": "What is the district Id of the account that placed the order with the id 33333?",
+      "generated_sql": "SELECT T3.district_id FROM `order` AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id INNER JOIN district AS T3 ON T2.district_id = T3.district_id WHERE T1.order_id = 33333",
+      "ground_truth_sql": "SELECT T3.district_id FROM `order` AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id INNER JOIN district AS T3 ON T2.district_id = T3.district_id WHERE T1.order_id = 33333",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 70,
+      "question": "List all the withdrawals in cash transactions that the client with the id 3356 makes.",
+      "generated_sql": "SELECT T4.trans_id \nFROM client AS T1 \nINNER JOIN disp AS T2 ON T1.client_id = T2.client_id \nINNER JOIN account AS T3 ON T2.account_id = T3.account_id \nINNER JOIN trans AS T4 ON T3.account_id = T4.account_id \nWHERE T1.client_id = 3356 AND T4.operation = 'VYBER'",
+      "ground_truth_sql": "SELECT T4.trans_id FROM client AS T1 INNER JOIN disp AS T2 ON T1.client_id = T2.client_id INNER JOIN account AS T3 ON T2.account_id = T3.account_id INNER JOIN trans AS T4 ON T3.account_id = T4.account_id WHERE T1.client_id = 3356 AND T4.operation = 'VYBER'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 71,
+      "question": "Among the weekly issuance accounts, how many have a loan of under 200000?",
+      "generated_sql": "SELECT COUNT(T1.account_id) \nFROM loan AS T1 \nINNER JOIN account AS T2 ON T1.account_id = T2.account_id \nWHERE T2.frequency = 'POPLATEK TYDNE' AND T1.amount < 200000",
+      "ground_truth_sql": "SELECT COUNT(T1.account_id) FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id WHERE T2.frequency = 'POPLATEK TYDNE' AND T1.amount < 200000",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 72,
+      "question": "What type of credit card does the client with the id 13539 own?",
+      "generated_sql": "SELECT card.type\nFROM disp\nINNER JOIN client ON disp.client_id = client.client_id\nINNER JOIN card ON disp.disp_id = card.disp_id\nWHERE client.client_id = 13539",
+      "ground_truth_sql": "SELECT T3.type FROM disp AS T1 INNER JOIN client AS T2 ON T1.client_id = T2.client_id INNER JOIN card AS T3 ON T1.disp_id = T3.disp_id WHERE T2.client_id = 13539",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 73,
+      "question": "What is the region of the client with the id 3541 from?",
+      "generated_sql": "SELECT T1.A3 FROM district AS T1 INNER JOIN client AS T2 ON T1.district_id = T2.district_id WHERE T2.client_id = 3541",
+      "ground_truth_sql": "SELECT T1.A3 FROM district AS T1 INNER JOIN client AS T2 ON T1.district_id = T2.district_id WHERE T2.client_id = 3541",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 74,
+      "question": "Which district has the most accounts with loan contracts finished with no problems?",
+      "generated_sql": "SELECT district.A2\nFROM district\nINNER JOIN account ON district.district_id = account.district_id\nINNER JOIN loan ON account.account_id = loan.account_id\nWHERE loan.status = 'A'\nGROUP BY district.district_id\nORDER BY COUNT(account.account_id) DESC\nLIMIT 1",
+      "ground_truth_sql": "SELECT T1.A2 FROM District AS T1 INNER JOIN Account AS T2 ON T1.District_id = T2.District_id INNER JOIN Loan AS T3 ON T2.Account_id = T3.Account_id WHERE T3.status = 'A' GROUP BY T1.District_id ORDER BY COUNT(T2.Account_id) DESC LIMIT 1",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 75,
+      "question": "Who placed the order with the id 32423?",
+      "generated_sql": "SELECT T3.client_id \nFROM `order` AS T1 \nINNER JOIN account AS T2 ON T1.account_id = T2.account_id \nINNER JOIN disp AS T4 ON T4.account_id = T2.account_id \nINNER JOIN client AS T3 ON T4.client_id = T3.client_id \nWHERE T1.order_id = 32423",
+      "ground_truth_sql": "SELECT T3.client_id FROM `order` AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id INNER JOIN disp AS T4 ON T4.account_id = T2.account_id  INNER JOIN client AS T3 ON T4.client_id = T3.client_id WHERE T1.order_id = 32423",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 76,
+      "question": "Please list all the transactions made by accounts from district 5.",
+      "generated_sql": "SELECT T3.trans_id \nFROM district AS T1 \nINNER JOIN account AS T2 ON T1.district_id = T2.district_id \nINNER JOIN trans AS T3 ON T2.account_id = T3.account_id \nWHERE T1.district_id = 5",
+      "ground_truth_sql": "SELECT T3.trans_id FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id INNER JOIN trans AS T3 ON T2.account_id = T3.account_id WHERE T1.district_id = 5",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 77,
+      "question": "How many of the accounts are from Jesenik district?",
+      "generated_sql": "SELECT COUNT(account.account_id) \nFROM account \nINNER JOIN district ON account.district_id = district.district_id \nWHERE district.A2 = 'Jesenik'",
+      "ground_truth_sql": "SELECT COUNT(T2.account_id) FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id WHERE T1.A2 = 'Jesenik'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 78,
+      "question": "List all the clients' IDs whose junior credit cards were issued after 1996.",
+      "generated_sql": "SELECT T2.client_id\nFROM card AS T1\nINNER JOIN disp AS T2 ON T1.disp_id = T2.disp_id\nWHERE T1.type = 'junior' AND T1.issued >= '1997-01-01'",
+      "ground_truth_sql": "SELECT T2.client_id FROM card AS T1 INNER JOIN disp AS T2 ON T1.disp_id = T2.disp_id WHERE T1.type = 'junior' AND T1.issued >= '1997-01-01'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 79,
+      "question": "What percentage of clients who opened their accounts in the district with an average salary of over 10000 are women?",
+      "generated_sql": "SELECT CAST(SUM(client.gender = 'F') AS REAL) * 100 / COUNT(client.client_id) \nFROM account \nINNER JOIN district ON account.district_id = district.district_id \nINNER JOIN disp ON account.account_id = disp.account_id \nINNER JOIN client ON disp.client_id = client.client_id \nWHERE district.A11 > 10000",
+      "ground_truth_sql": "SELECT CAST(SUM(T2.gender = 'F') AS REAL) * 100 / COUNT(T2.client_id) FROM district AS T1 INNER JOIN client AS T2 ON T1.district_id = T2.district_id WHERE T1.A11 > 10000",
+      "is_correct": false,
+      "success": true
+    },
+    {
+      "idx": 80,
+      "question": "What was the growth rate of the total amount of loans across all accounts for a male client between 1996 and 1997?",
+      "generated_sql": "SELECT CAST((SUM(CASE WHEN STRFTIME('%Y', loan.date) = '1997' THEN loan.amount ELSE 0 END) - SUM(CASE WHEN STRFTIME('%Y', loan.date) = '1996' THEN loan.amount ELSE 0 END)) AS REAL) * 100 / SUM(CASE WHEN STRFTIME('%Y', loan.date) = '1996' THEN loan.amount ELSE 0 END) AS growth_rate\nFROM loan\nINNER JOIN account ON loan.account_id = account.account_id\nINNER JOIN disp ON disp.account_id = account.account_id\nINNER JOIN client ON client.client_id = disp.client_id\nWHERE client.gender = 'M' AND disp.type = 'OWNER'",
+      "ground_truth_sql": "SELECT CAST((SUM(CASE WHEN STRFTIME('%Y', T1.date) = '1997' THEN T1.amount ELSE 0 END) - SUM(CASE WHEN STRFTIME('%Y', T1.date) = '1996' THEN T1.amount ELSE 0 END)) AS REAL) * 100 / SUM(CASE WHEN STRFTIME('%Y', T1.date) = '1996' THEN T1.amount ELSE 0 END) FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id INNER JOIN disp AS T3 ON T3.account_id = T2.account_id INNER JOIN client AS T4 ON T4.client_id = T3.client_id WHERE T4.gender = 'M' AND T3.type = 'OWNER'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 81,
+      "question": "How many credit card withdrawals were recorded after 1995?",
+      "generated_sql": "SELECT COUNT(*) \nFROM trans \nWHERE STRFTIME('%Y', date) > '1995' \nAND operation = 'VYBER KARTOU'",
+      "ground_truth_sql": "SELECT COUNT(account_id) FROM trans WHERE STRFTIME('%Y', date) > '1995' AND operation = 'VYBER KARTOU'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 82,
+      "question": "What was the difference in the number of crimes committed in East and North Bohemia in 1996?",
+      "generated_sql": "SELECT (SUM(CASE WHEN A3 = 'north_Bohemia' THEN A16 ELSE 0 END) - SUM(CASE WHEN A3 = 'east_Bohemia' THEN A16 ELSE 0 END)) AS difference_in_crimes\nFROM district\nWHERE A3 IN ('north_Bohemia', 'east_Bohemia')",
+      "ground_truth_sql": "SELECT SUM(IIF(A3 = 'east Bohemia', A16, 0)) - SUM(IIF(A3 = 'north Bohemia', A16, 0)) FROM district",
+      "is_correct": false,
+      "success": true
+    },
+    {
+      "idx": 83,
+      "question": "How many owner and disponent dispositions are there from account number 1 to account number 10?",
+      "generated_sql": "SELECT \n    SUM(type = 'OWNER') AS owner_count, \n    SUM(type = 'DISPONENT') AS disponent_count \nFROM disp \nWHERE account_id BETWEEN 1 AND 10",
+      "ground_truth_sql": "SELECT SUM(type = 'OWNER') , SUM(type = 'DISPONENT') FROM disp WHERE account_id BETWEEN 1 AND 10",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 84,
+      "question": "How often does account number 3 request an account statement to be released? What was the aim of debiting 3539 in total?",
+      "generated_sql": "SELECT COUNT(T2.trans_id) AS statement_request_count, T3.k_symbol\nFROM account AS T1\nINNER JOIN trans AS T2 ON T1.account_id = T2.account_id\nINNER JOIN (\n    SELECT account_id, k_symbol, SUM(amount) AS total_amount\n    FROM `order`\n    GROUP BY account_id, k_symbol\n) AS T3 ON T1.account_id = T3.account_id\nWHERE T1.account_id = 3 AND T2.k_symbol = 'SLUZBY' AND T3.total_amount = 3539",
+      "ground_truth_sql": "SELECT T1.frequency, T2.k_symbol FROM account AS T1 INNER JOIN (SELECT account_id, k_symbol, SUM(amount) AS total_amount FROM `order` GROUP BY account_id, k_symbol) AS T2 ON T1.account_id = T2.account_id WHERE T1.account_id = 3 AND T2.total_amount = 3539",
+      "is_correct": false,
+      "success": true
+    },
+    {
+      "idx": 85,
+      "question": "What year was account owner number 130 born?",
+      "generated_sql": "SELECT STRFTIME('%Y', T1.birth_date) \nFROM client AS T1 \nINNER JOIN disp AS T3 ON T1.client_id = T3.client_id \nINNER JOIN account AS T2 ON T3.account_id = T2.account_id \nWHERE T2.account_id = 130",
+      "ground_truth_sql": "SELECT STRFTIME('%Y', T1.birth_date) FROM client AS T1 INNER JOIN disp AS T3 ON T1.client_id = T3.client_id INNER JOIN account AS T2 ON T3.account_id = T2.account_id WHERE T2.account_id = 130",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 86,
+      "question": "How many accounts have an owner disposition and request for a statement to be generated upon a transaction?",
+      "generated_sql": "SELECT COUNT(account.account_id) \nFROM account \nINNER JOIN disp ON account.account_id = disp.account_id \nWHERE disp.type = 'OWNER' AND account.frequency = 'POPLATEK PO OBRATU'",
+      "ground_truth_sql": "SELECT COUNT(T1.account_id) FROM account AS T1 INNER JOIN disp AS T2 ON T1.account_id = T2.account_id WHERE T2.type = 'OWNER' AND T1.frequency = 'POPLATEK PO OBRATU'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 87,
+      "question": "What is the amount of debt that client number 992 has, and how is this client doing with payments?",
+      "generated_sql": "SELECT T4.amount, T4.status \nFROM client AS T1 \nINNER JOIN disp AS T2 ON T1.client_id = T2.client_id \nINNER JOIN account AS T3 ON T2.account_id = T3.account_id \nINNER JOIN loan AS T4 ON T3.account_id = T4.account_id \nWHERE T1.client_id = 992",
+      "ground_truth_sql": "SELECT T4.amount, T4.status FROM client AS T1 INNER JOIN disp AS T2 ON T1.client_id = T2.client_id INNER JOIN account AS T3 on T2.account_id = T3.account_id INNER JOIN loan AS T4 ON T3.account_id = T4.account_id WHERE T1.client_id = 992",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 88,
+      "question": "What is the sum that client number 4's account has following transaction 851? Who owns this account, a man or a woman?",
+      "generated_sql": "SELECT T4.balance, T1.gender \nFROM client AS T1 \nINNER JOIN disp AS T2 ON T1.client_id = T2.client_id \nINNER JOIN account AS T3 ON T2.account_id = T3.account_id \nINNER JOIN trans AS T4 ON T3.account_id = T4.account_id \nWHERE T1.client_id = 4 AND T4.trans_id = 851",
+      "ground_truth_sql": "SELECT T4.balance, T1.gender FROM client AS T1 INNER JOIN disp AS T2 ON T1.client_id = T2.client_id INNER JOIN account AS T3 ON T2.account_id =T3.account_id INNER JOIN trans AS T4 ON T3.account_id = T4.account_id WHERE T1.client_id = 4 AND T4.trans_id = 851",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 89,
+      "question": "Which kind of credit card does client number 9 possess?",
+      "generated_sql": "SELECT T3.type\nFROM client AS T1\nINNER JOIN disp AS T2 ON T1.client_id = T2.client_id\nINNER JOIN card AS T3 ON T2.disp_id = T3.disp_id\nWHERE T1.client_id = 9",
+      "ground_truth_sql": "SELECT T3.type FROM client AS T1 INNER JOIN disp AS T2 ON T1.client_id = T2.client_id INNER JOIN card AS T3 ON T2.disp_id = T3.disp_id WHERE T1.client_id = 9",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 90,
+      "question": "How much, in total, did client number 617 pay for all of the transactions in 1998?",
+      "generated_sql": "SELECT SUM(T3.amount) \nFROM client AS T1 \nINNER JOIN disp AS T4 ON T1.client_id = T4.client_id \nINNER JOIN account AS T2 ON T4.account_id = T2.account_id \nINNER JOIN trans AS T3 ON T2.account_id = T3.account_id \nWHERE STRFTIME('%Y', T3.date) = '1998' AND T1.client_id = 617",
+      "ground_truth_sql": "SELECT SUM(T3.amount) FROM client AS T1 INNER JOIN disp AS T4 ON T1.client_id = T4.client_id INNER JOIN account AS T2 ON T4.account_id = T2.account_id INNER JOIN trans AS T3 ON T2.account_id = T3.account_id WHERE STRFTIME('%Y', T3.date)= '1998' AND T1.client_id = 617",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 91,
+      "question": "Please provide a list of clients who were born between 1983 and 1987 and whose account branch is in East Bohemia, along with their IDs.",
+      "generated_sql": "SELECT T1.client_id, T4.account_id \nFROM client AS T1 \nINNER JOIN district AS T2 ON T1.district_id = T2.district_id \nINNER JOIN disp AS T3 ON T1.client_id = T3.client_id \nINNER JOIN account AS T4 ON T3.account_id = T4.account_id \nWHERE T2.A3 = 'east Bohemia' \nAND STRFTIME('%Y', T1.birth_date) BETWEEN '1983' AND '1987'",
+      "ground_truth_sql": "SELECT T1.client_id, T3.account_id FROM client AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN disp AS T4 ON T1.client_id = T4.client_id INNER JOIN account AS T3 ON T2.district_id = T3.district_id and T4.account_id = T3.account_id WHERE T2.A3 = 'east Bohemia' AND STRFTIME('%Y', T1.birth_date) BETWEEN '1983' AND '1987'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 92,
+      "question": "Please provide the IDs of the 3 female clients with the largest loans.",
+      "generated_sql": "SELECT client.client_id\nFROM client\nINNER JOIN disp ON client.client_id = disp.client_id\nINNER JOIN account ON disp.account_id = account.account_id\nINNER JOIN loan ON account.account_id = loan.account_id\nWHERE client.gender = 'F'\nORDER BY loan.amount DESC\nLIMIT 3",
+      "ground_truth_sql": "SELECT T1.client_id FROM client AS T1 INNER JOIN disp AS T4 on T1.client_id= T4.client_id INNER JOIN account AS T2 ON T4.account_id = T2.account_id  INNER JOIN loan AS T3 ON T2.account_id = T3.account_id and T4.account_id = T3.account_id WHERE T1.gender = 'F' ORDER BY T3.amount DESC LIMIT 3",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 93,
+      "question": "How many male customers who were born between 1974 and 1976 have made a payment on their home in excess of $4000?",
+      "generated_sql": "SELECT COUNT(T1.account_id) \nFROM trans AS T1 \nINNER JOIN account AS T2 ON T1.account_id = T2.account_id \nINNER JOIN disp AS T4 ON T2.account_id = T4.account_id \nINNER JOIN client AS T3 ON T4.client_id = T3.client_id \nWHERE STRFTIME('%Y', T3.birth_date) BETWEEN '1974' AND '1976' \nAND T3.gender = 'M' \nAND T1.amount > 4000 \nAND T1.k_symbol = 'SIPO'",
+      "ground_truth_sql": "SELECT COUNT(T1.account_id) FROM trans AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id INNER JOIN disp AS T4 ON T2.account_id = T4.account_id INNER JOIN client AS T3 ON T4.client_id = T3.client_id WHERE STRFTIME('%Y', T3.birth_date) BETWEEN '1974' AND '1976' AND T3.gender = 'M' AND T1.amount > 4000 AND T1.k_symbol = 'SIPO'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 94,
+      "question": "How many accounts in Beroun were opened after 1996?",
+      "generated_sql": "SELECT COUNT(account_id) \nFROM account \nINNER JOIN district ON account.district_id = district.district_id \nWHERE STRFTIME('%Y', account.date) > '1996' AND district.A2 = 'Beroun'",
+      "ground_truth_sql": "SELECT COUNT(account_id) FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE STRFTIME('%Y', T1.date) > '1996' AND T2.A2 = 'Beroun'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 95,
+      "question": "How many female customers have a junior credit card?",
+      "generated_sql": "SELECT COUNT(client.client_id) \nFROM client \nINNER JOIN disp ON client.client_id = disp.client_id \nINNER JOIN card ON disp.disp_id = card.disp_id \nWHERE client.gender = 'F' AND card.type = 'junior'",
+      "ground_truth_sql": "SELECT COUNT(T1.client_id) FROM client AS T1 INNER JOIN disp AS T2 ON T1.client_id = T2.client_id INNER JOIN card AS T3 ON T2.disp_id = T3.disp_id WHERE T1.gender = 'F' AND T3.type = 'junior'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 96,
+      "question": "What proportion of customers who have accounts at the Prague branch are female?",
+      "generated_sql": "SELECT CAST(SUM(client.gender = 'F') AS REAL) / COUNT(client.client_id) * 100 AS female_proportion\nFROM account\nINNER JOIN district ON account.district_id = district.district_id\nINNER JOIN disp ON account.account_id = disp.account_id\nINNER JOIN client ON disp.client_id = client.client_id\nWHERE district.A3 = 'Prague'",
+      "ground_truth_sql": "SELECT CAST(SUM(T2.gender = 'F') AS REAL) / COUNT(T2.client_id) * 100 FROM district AS T1 INNER JOIN client AS T2 ON T1.district_id = T2.district_id WHERE T1.A3 = 'Prague'",
+      "is_correct": false,
+      "success": true
+    },
+    {
+      "idx": 97,
+      "question": "What percentage of male clients request for weekly statements to be issued?",
+      "generated_sql": "SELECT CAST(SUM(client.gender = 'M') AS REAL) * 100 / COUNT(client.client_id) AS percentage_male_weekly\nFROM client\nINNER JOIN disp ON client.client_id = disp.client_id\nINNER JOIN account ON disp.account_id = account.account_id\nWHERE account.frequency = 'POPLATEK TYDNE'",
+      "ground_truth_sql": "SELECT CAST(SUM(T1.gender = 'M') AS REAL) * 100 / COUNT(T1.client_id) FROM client AS T1 INNER JOIN district AS T3 ON T1.district_id = T3.district_id INNER JOIN account AS T2 ON T2.district_id = T3.district_id INNER JOIN disp as T4 on T1.client_id = T4.client_id AND T2.account_id = T4.account_id WHERE T2.frequency = 'POPLATEK TYDNE'",
+      "is_correct": false,
+      "success": true
+    },
+    {
+      "idx": 98,
+      "question": "How many clients who choose statement of weekly issuance are Owner?",
+      "generated_sql": "SELECT COUNT(T1.account_id) \nFROM account AS T1 \nINNER JOIN disp AS T2 ON T1.account_id = T2.account_id \nWHERE T1.frequency = 'POPLATEK TYDNE' AND T2.type = 'OWNER'",
+      "ground_truth_sql": "SELECT COUNT(T2.account_id) FROM account AS T1 INNER JOIN disp AS T2 ON T2.account_id = T1.account_id WHERE T1.frequency = 'POPLATEK TYDNE' AND T2.type = 'OWNER'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 99,
+      "question": "Among the accounts who have loan validity more than 24 months, list out the accounts that have the lowest approved amount and have account opening date before 1997.",
+      "generated_sql": "SELECT T1.account_id\nFROM loan AS T1\nINNER JOIN account AS T2 ON T1.account_id = T2.account_id\nWHERE T1.duration > 24 AND STRFTIME('%Y', T2.date) < '1997'\nORDER BY T1.amount ASC\nLIMIT 1",
+      "ground_truth_sql": "SELECT T1.account_id FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id WHERE T1.duration > 24 AND STRFTIME('%Y', T2.date) < '1997' ORDER BY T1.amount ASC LIMIT 1",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 100,
+      "question": "Name the account numbers of female clients who are oldest and have lowest average salary?",
+      "generated_sql": "SELECT T3.account_id\nFROM client AS T1\nINNER JOIN disp AS T2 ON T1.client_id = T2.client_id\nINNER JOIN account AS T3 ON T2.account_id = T3.account_id\nINNER JOIN district AS T4 ON T3.district_id = T4.district_id\nWHERE T1.gender = 'F'\nAND T1.birth_date = (SELECT MIN(birth_date) FROM client WHERE gender = 'F')\nAND T4.A11 = (SELECT MIN(A11) FROM district WHERE district_id IN (SELECT district_id FROM client WHERE gender = 'F'))",
+      "ground_truth_sql": "SELECT T3.account_id FROM client AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN account AS T3 ON T2.district_id = T3.district_id INNER JOIN disp AS T4 ON T1.client_id = T4.client_id AND T4.account_id = T3.account_id  WHERE T1.gender = 'F' ORDER BY T1.birth_date ASC, T2.A11 ASC LIMIT 1",
+      "is_correct": false,
+      "success": true
+    },
+    {
+      "idx": 101,
+      "question": "How many clients who were born in 1920 stay in east Bohemia?",
+      "generated_sql": "SELECT COUNT(T1.client_id) \nFROM client AS T1 \nINNER JOIN district AS T2 ON T1.district_id = T2.district_id \nWHERE STRFTIME('%Y', T1.birth_date) = '1920' AND T2.A3 = 'east Bohemia'",
+      "ground_truth_sql": "SELECT COUNT(T1.client_id) FROM client AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE STRFTIME('%Y', T1.birth_date) = '1920' AND T2.A3 = 'east Bohemia'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 102,
+      "question": "How many loan accounts are for pre-payment of duration of 24 months with weekly issuance of statement.",
+      "generated_sql": "SELECT COUNT(loan.account_id) \nFROM account \nINNER JOIN loan ON account.account_id = loan.account_id \nWHERE loan.duration = 24 AND account.frequency = 'POPLATEK TYDNE'",
+      "ground_truth_sql": "SELECT COUNT(T2.account_id) FROM account AS T1 INNER JOIN loan AS T2 ON T1.account_id = T2.account_id WHERE T2.duration = 24 AND T1.frequency = 'POPLATEK TYDNE'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 103,
+      "question": "What is the average amount of loan which are still on running contract with statement issuance after each transaction?",
+      "generated_sql": "SELECT AVG(loan.amount) AS average_loan_amount\nFROM account\nINNER JOIN loan ON loan.account_id = account.account_id\nWHERE loan.status IN ('C', 'D') AND account.frequency = 'POPLATEK PO OBRATU'",
+      "ground_truth_sql": "SELECT AVG(T2.amount) FROM account AS T1 INNER JOIN loan AS T2 ON T1.account_id = T2.account_id WHERE T2.status IN ('C', 'D') AND T1.frequency = 'POPLATEK PO OBRATU'",
+      "is_correct": true,
+      "success": true
+    },
+    {
+      "idx": 104,
+      "question": "List all ID and district for clients that can only have the right to issue permanent orders or apply for loans.",
+      "generated_sql": "SELECT DISTINCT client.client_id, client.district_id\nFROM disp\nINNER JOIN account ON disp.account_id = account.account_id\nINNER JOIN client ON disp.client_id = client.client_id\nWHERE disp.type = 'OWNER'",
+      "ground_truth_sql": "SELECT T3.client_id, T2.district_id, T2.A2 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN disp AS T3 ON T1.account_id = T3.account_id WHERE T3.type = 'OWNER'",
+      "is_correct": false,
+      "success": true
+    },
+    {
+      "idx": 105,
+      "question": "Provide the IDs and age of the client with high level credit card, which is eligible for loans.",
+      "generated_sql": "SELECT T3.client_id, STRFTIME('%Y', 'now') - STRFTIME('%Y', T3.birth_date) AS age\nFROM disp AS T1\nINNER JOIN card AS T2 ON T2.disp_id = T1.disp_id\nINNER JOIN client AS T3 ON T1.client_id = T3.client_id\nWHERE T2.type = 'gold' AND T1.type = 'OWNER'",
+      "ground_truth_sql": "SELECT T1.client_id, STRFTIME('%Y', CURRENT_TIMESTAMP) - STRFTIME('%Y', T3.birth_date) FROM disp AS T1 INNER JOIN card AS T2 ON T2.disp_id = T1.disp_id INNER JOIN client AS T3 ON T1.client_id = T3.client_id WHERE T2.type = 'gold' AND T1.type = 'OWNER'",
+      "is_correct": true,
+      "success": true
+    }
+  ]
+}

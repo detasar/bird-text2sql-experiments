@@ -1,0 +1,79 @@
+{
+  "summary": {
+    "total": 10,
+    "correct": 9,
+    "accuracy": 0.9
+  },
+  "results": [
+    {
+      "question": "How many accounts who choose issuance after transaction are staying in East Bohemia region?",
+      "generated_sql": "SELECT COUNT(account.account_id) \nFROM district \nINNER JOIN account ON district.district_id = account.district_id \nWHERE district.A3 = 'east Bohemia' AND account.frequency = 'POPLATEK PO OBRATU'",
+      "ground_truth_sql": "SELECT COUNT(T2.account_id) FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id WHERE T1.A3 = 'east Bohemia' AND T2.frequency = 'POPLATEK PO OBRATU'",
+      "success": true,
+      "correct": true
+    },
+    {
+      "question": "How many accounts who have region in Prague are eligible for loans?",
+      "generated_sql": "SELECT COUNT(account.account_id)\nFROM account\nINNER JOIN district ON account.district_id = district.district_id\nINNER JOIN loan ON account.account_id = loan.account_id\nWHERE district.A3 = 'Prague'",
+      "ground_truth_sql": "SELECT COUNT(T1.account_id) FROM account AS T1 INNER JOIN loan AS T2 ON T1.account_id = T2.account_id INNER JOIN district AS T3 ON T1.district_id = T3.district_id WHERE T3.A3 = 'Prague'",
+      "success": true,
+      "correct": true
+    },
+    {
+      "question": "The average unemployment ratio of 1995 and 1996, which one has higher percentage?",
+      "generated_sql": "SELECT DISTINCT IIF(AVG(A13) > AVG(A12), '1996', '1995') FROM district",
+      "ground_truth_sql": "SELECT DISTINCT IIF(AVG(A13) > AVG(A12), '1996', '1995') FROM district",
+      "success": true,
+      "correct": true
+    },
+    {
+      "question": "List out the no. of districts that have female average salary is more than 6000 but less than 10000?",
+      "generated_sql": "SELECT COUNT(DISTINCT district.district_id)\nFROM district\nINNER JOIN client ON client.district_id = district.district_id\nWHERE client.gender = 'F' AND district.A11 > 6000 AND district.A11 < 10000",
+      "ground_truth_sql": "SELECT COUNT(DISTINCT T2.district_id)  FROM client AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T1.gender = 'F' AND T2.A11 BETWEEN 6000 AND 10000",
+      "success": true,
+      "correct": true
+    },
+    {
+      "question": "How many male customers who are living in North Bohemia have average salary greater than 8000?",
+      "generated_sql": "SELECT COUNT(client.client_id)\nFROM client\nINNER JOIN district ON client.district_id = district.district_id\nWHERE client.gender = 'M' AND district.A3 = 'north Bohemia' AND district.A11 > 8000",
+      "ground_truth_sql": "SELECT COUNT(T1.client_id) FROM client AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T1.gender = 'M' AND T2.A3 = 'north Bohemia' AND T2.A11 > 8000",
+      "success": true,
+      "correct": true
+    },
+    {
+      "question": "List out the account numbers of female clients who are oldest and has lowest average salary, calculate the gap between this lowest average salary with the highest average salary?",
+      "generated_sql": "SELECT T1.account_id, \n       (SELECT MAX(A11) - MIN(A11) FROM district) AS Gap\nFROM account AS T1\nINNER JOIN disp AS T2 ON T1.account_id = T2.account_id\nINNER JOIN client AS T3 ON T2.client_id = T3.client_id\nINNER JOIN district AS T4 ON T1.district_id = T4.district_id\nWHERE T3.gender = 'F' \n  AND T4.district_id = (SELECT district_id \n                        FROM client \n                        WHERE gender = 'F' \n                        ORDER BY birth_date ASC \n                        LIMIT 1)\nORDER BY T4.A11 ASC\nLIMIT 1",
+      "ground_truth_sql": "SELECT T1.account_id , ( SELECT MAX(A11) - MIN(A11) FROM district ) FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN disp AS T3 ON T1.account_id = T3.account_id INNER JOIN client AS T4 ON T3.client_id = T4.client_id WHERE T2.district_id = ( SELECT district_id FROM client WHERE gender = 'F' ORDER BY birth_date ASC LIMIT 1 ) ORDER BY T2.A11 DESC LIMIT 1",
+      "success": true,
+      "correct": true
+    },
+    {
+      "question": "List out the account numbers of clients who are youngest and have highest average salary?",
+      "generated_sql": "SELECT T1.account_id\nFROM account AS T1\nINNER JOIN disp AS T2 ON T1.account_id = T2.account_id\nINNER JOIN client AS T3 ON T2.client_id = T3.client_id\nINNER JOIN district AS T4 ON T1.district_id = T4.district_id\nWHERE T3.client_id = (\n    SELECT client_id\n    FROM client\n    ORDER BY birth_date DESC\n    LIMIT 1\n)\nAND T4.A11 = (\n    SELECT MAX(A11)\n    FROM district\n)\nGROUP BY T1.account_id",
+      "ground_truth_sql": "SELECT T1.account_id  FROM account AS T1 INNER JOIN disp AS T2 ON T1.account_id = T2.account_id INNER JOIN client AS T3 ON T2.client_id = T3.client_id INNER JOIN district AS T4 on T4.district_id = T1.district_id WHERE T2.client_id = ( SELECT client_id FROM client ORDER BY birth_date DESC LIMIT 1) GROUP BY T4.A11, T1.account_id",
+      "success": true,
+      "correct": false
+    },
+    {
+      "question": "How many customers who choose statement of weekly issuance are Owner?",
+      "generated_sql": "SELECT COUNT(account.account_id) \nFROM account \nINNER JOIN disp ON disp.account_id = account.account_id \nWHERE disp.type = 'OWNER' AND account.frequency = 'POPLATEK TYDNE'",
+      "ground_truth_sql": "SELECT COUNT(T1.account_id) FROM account AS T1 INNER JOIN disp AS T2 ON T1.account_id = T2.account_id WHERE T2.type = 'OWNER' AND T1.frequency = 'POPLATEK TYDNE'",
+      "success": true,
+      "correct": true
+    },
+    {
+      "question": "List out the id number of client who choose statement of issuance after transaction are Disponent?",
+      "generated_sql": "SELECT T2.client_id\nFROM account AS T1\nINNER JOIN disp AS T2 ON T1.account_id = T2.account_id\nWHERE T1.frequency = 'POPLATEK PO OBRATU' AND T2.type = 'DISPONENT'",
+      "ground_truth_sql": "SELECT T2.client_id FROM account AS T1 INNER JOIN disp AS T2 ON T1.account_id = T2.account_id WHERE T1.frequency = 'POPLATEK PO OBRATU' AND T2.type = 'DISPONENT'",
+      "success": true,
+      "correct": true
+    },
+    {
+      "question": "Among the accounts who have approved loan date in 1997, list out the accounts that have the lowest approved amount and choose weekly issuance statement.",
+      "generated_sql": "SELECT T2.account_id \nFROM loan AS T1 \nINNER JOIN account AS T2 ON T1.account_id = T2.account_id \nWHERE STRFTIME('%Y', T1.date) = '1997' \nAND T2.frequency = 'POPLATEK TYDNE' \nORDER BY T1.amount \nLIMIT 1",
+      "ground_truth_sql": "SELECT T2.account_id FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id WHERE STRFTIME('%Y', T1.date) = '1997' AND T2.frequency = 'POPLATEK TYDNE' ORDER BY T1.amount LIMIT 1",
+      "success": true,
+      "correct": true
+    }
+  ]
+}
